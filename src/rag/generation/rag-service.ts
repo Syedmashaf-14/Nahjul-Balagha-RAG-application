@@ -23,9 +23,11 @@ function isOutOfDomainQuery(query: string): boolean {
     'sabr', 'patience', 'taqwa', 'piety', 'aqil', 'muttaqeen', 'dua', 'prayer', 'ziyad',
     'muhammad', 'quran', 'hadith', 'nahjul', 'balagah', 'ahlulbayt', 'shia', 'sunni',
     'ghadir', 'kufa', 'siffin', 'jamal', 'nehj', 'nehjul', 'image', 'picture', 'photo',
+    'mahdi', 'mehdi', 'zamana', 'zaman', 'qaim', 'hujjah', 'hujjat', 'ghaybah', 'ghaybat',
     'علي', 'امام', 'امیر المومنین', 'نہج', 'بلاغہ', 'خطبہ', 'مکتوب', 'خط', 'حکمت',
     'قول', 'اقوال', 'دعا', 'مناجات', 'تصویر', 'عکس', 'کتاب', 'وصیت', 'حسن', 'حسین',
-    'تقویٰ', 'تقوی', 'عدل', 'صبر', 'مالک', 'اشتر', 'کوفہ', 'صفین', 'جمل'
+    'تقویٰ', 'تقوی', 'عدل', 'صبر', 'مالک', 'اشتر', 'کوفہ', 'صفین', 'جمل',
+    'مہدی', 'زمانہ', 'قائم', 'حجت', 'غیبت'
   ];
   const hasInDomainKeyword = inDomainKeywords.some((kw) => lower.includes(kw));
   if (hasInDomainKeyword) return false;

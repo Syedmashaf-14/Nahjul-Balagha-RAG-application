@@ -78,6 +78,30 @@ export const HISTORICAL_ENTITIES: EntityMatch[] = [
     ],
   },
   {
+    entityName: 'Imam al-Mahdi (a.t.f.s.) / Imam-e-Zamana / al-Qa\'im / Hujjah of Allah',
+    passageType: 'sermon',
+    passageNumbers: [138, 150, 187],
+    candidatePassages: [
+      { type: 'sermon', number: 138 },
+      { type: 'saying', number: 147 },
+      { type: 'sermon', number: 150 },
+      { type: 'saying', number: 209 },
+      { type: 'sermon', number: 187 },
+      { type: 'sermon', number: 100 },
+    ],
+    canonicalTerms: [
+      'imam e zamana', 'imam zamana', 'imam-e-zamana', 'imam uz zaman', 'imam al-zaman', 'imam az-zaman',
+      'imam mehdi', 'imam mahdi', 'mahdi', 'al-mahdi', 'al-qa\'im', 'al qaim', 'qaim', 'qa\'im',
+      'sahib az-zaman', 'sahib al-zaman', 'sahib-e-zaman', 'hujjat ibn al-hasan', 'hujjat', 'hujjah',
+      'twelfth imam', '12th imam', 'last imam', 'hidden imam', 'awaited saviour', 'awaited savior',
+      'occultation', 'ghaybah', 'ghaybat', 'end times', 'malahim', 'qaim al muhammad', 'qa\'im aal muhammad',
+      'imam e zaman', 'imam-e-zaman', 'imam zaman', 'prophecy of mahdi', 'promised mahdi',
+      'things mentioned about imam mahdi', 'things mentioned about imam e zamana',
+      'about imam mahdi', 'about imam e zamana', 'about imam zamana',
+      'امام زمانہ', 'امام مہدی', 'مہدی', 'قائم', 'القائم', 'حجت', 'حجۃ اللہ', 'امام وقت', 'صاحب الزمان', 'غیبت', 'بارہویں امام', 'بارھویں امام', 'امام زمانہ عج', 'حضرت مہدی', 'قائم آل محمد'
+    ],
+  },
+  {
     entityName: 'The Holy Prophet Muhammad (s.a.w.)',
     passageType: 'sermon',
     passageNumbers: [1, 2, 26, 94, 95, 105, 116, 161, 190, 235],
@@ -707,6 +731,20 @@ export class HybridSearchEngine {
         expandedTokens.add('fatima');
         expandedTokens.add('fatimah');
         expandedTokens.add('فاطم');
+      }
+      if (t.includes('mehdi') || t.includes('mahdi')) {
+        expandedTokens.add('mahdi');
+        expandedTokens.add('mehdi');
+        expandedTokens.add('مہدی');
+        expandedTokens.add('ملاحم');
+        expandedTokens.add('future');
+      }
+      if (t.includes('zaman')) {
+        expandedTokens.add('zaman');
+        expandedTokens.add('zamana');
+        expandedTokens.add('زمانہ');
+        expandedTokens.add('قائم');
+        expandedTokens.add('hujjah');
       }
     }
 
