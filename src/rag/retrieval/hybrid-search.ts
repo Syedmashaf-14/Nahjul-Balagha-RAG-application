@@ -476,10 +476,18 @@ export const HISTORICAL_ENTITIES: EntityMatch[] = [
   {
     entityName: 'Battle of the Camel (Jamal / Talha, Zubayr, Aisha)',
     passageType: 'sermon',
-    passageNumbers: [1, 8, 13, 31, 54, 137],
+    passageNumbers: [13, 8, 31, 54, 137],
+    candidatePassages: [
+      { type: 'sermon', number: 13 },
+      { type: 'sermon', number: 8 },
+      { type: 'sermon', number: 31 },
+      { type: 'sermon', number: 54 },
+      { type: 'sermon', number: 137 },
+    ],
     canonicalTerms: [
-      'jamal', 'camel', 'talha', 'zubayr', 'aisha',
-      'جمل', 'طلحہ', 'زبیر', 'عائشہ'
+      'jamal', 'camel', 'battle of camel', 'battle of the camel', 'jang e jamal', 'jange jamal',
+      'talha', 'zubayr', 'aisha', 'basrah',
+      'جمل', 'جنگ جمل', 'طلحہ', 'زبیر', 'عائشہ', 'بصرہ'
     ],
   },
   {
@@ -763,7 +771,7 @@ export class HybridSearchEngine {
     // 2. Follow-up intent detection (strictly conversational follow-ups and referential pronouns)
     const isAffirmative =
       /^(yes|yeah|sure|yep|yup|ok|okay|please|read|show|read completely|show full|show full text|full text|read full|complete)$/i.test(trimmed) ||
-      /^(جی ہاں|ہاں|جی|مکمل پڑھائیں|مکمل متن|پورا پڑھائیں|دکھائیں|جی ضرور)$/.test(trimmed);
+      /^(جی ہاں|ہاں|جی|مکمل پڑھائیں|مکمل متن|پورا پڑھائیں|دکھائیں|جی ضرور|ہاں جی)$/.test(trimmed);
 
     const isDemonstrativeFollowUp =
       /\b(this|that|it|above|previous|earlier)\b/i.test(trimmed) &&
@@ -773,20 +781,34 @@ export class HybridSearchEngine {
       /(اس کا|اس کے|اس کی|اوپر والے|پچھلے|پہلے والے)\s*(مطلب|ترجمہ|تفصیل|خلاصہ|متن|خطبہ|مکتوب|خط|کلام)/.test(trimmed) ||
       /^(اس کی وضاحت|اس کا مطلب|اس کا ترجمہ|اس کا خلاصہ|اوپر والا جواب|اوپر والا)/.test(trimmed);
 
-    const isFollowUp = isAffirmative || isDemonstrativeFollowUp || isUrduFollowUp;
+    const isContinuationFollowUp =
+      /\b(pura|poora|mukammal|full|complete|entire|unabridged)\s*(khutba|khutbah|sermon|letter|maktub|saying|hikmah|text|kalam)?\b/i.test(trimmed) ||
+      /\b(share|read|show|give|tell)\s*(me\s*)?(with\s*)?(urdu|english)?\s*(translation|tarjuma|text|full|complete)?\b/i.test(trimmed) ||
+      /\b(share\s*kro|share\s*karo|sunao|batao|dikhao|bhejo|parhao|parhein)\b/i.test(trimmed) ||
+      /\b(with\s*urdu\s*translation|in\s*urdu|urdu\s*tarjuma|with\s*english\s*translation|in\s*english)\b/i.test(trimmed);
+
+    const isFollowUp = isAffirmative || isDemonstrativeFollowUp || isUrduFollowUp || isContinuationFollowUp;
 
     if (!isFollowUp) return null;
 
     // 3. Scan sliding history backwards from most recent message
     const lines = historySummary.split('\n').reverse();
     for (const line of lines) {
+      // First check for explicit [REFERENCED: CATEGORY #NUMBER] tag
+      const refMatch = line.match(/\[REFERENCED:\s*(SERMON|LETTER|SAYING|DUA)\s*#(\d+)\]/i);
+      if (refMatch) {
+        const type = refMatch[1].toLowerCase() as PassageType;
+        const number = parseInt(refMatch[2], 10);
+        return { type, number };
+      }
+
       const found = this.extractExplicitPassage(line) || this.resolveEntityPassage(line);
       if (found) {
         // Enforce category filter if current message narrowed it
-        const wantsLetter = /\bletter\b|خط\b|مکتوب\b/i.test(query);
-        const wantsSermon = /\bsermon\b|خطبہ\b/i.test(query);
+        const wantsLetter = /\bletter\b|خط\b|مکتوب\b|maktub\b/i.test(query);
+        const wantsSermon = /\bsermon\b|خطبہ\b|khutba\b|khutbah\b/i.test(query);
         const wantsDua = /\bdua\b|دعا\b/i.test(query);
-        const wantsSaying = /\bsaying\b|حکمت\b/i.test(query);
+        const wantsSaying = /\bsaying\b|حکمت\b|hikmah\b/i.test(query);
 
         if (wantsLetter && found.type !== 'letter') continue;
         if (wantsSermon && found.type !== 'sermon') continue;

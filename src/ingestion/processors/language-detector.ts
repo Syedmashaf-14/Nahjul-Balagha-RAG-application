@@ -22,7 +22,24 @@ export class LanguageDetector {
 
     const lower = trimmed.toLowerCase();
 
-    // 2. Strong English indicators take immediate priority for Latin text
+    // 2. Explicit request for Urdu takes top priority (even if English query words like "share", "tell", "show" are present)
+    const explicitUrduRequests = [
+      /\b(in\s+urdu|with\s+urdu|urdu\s+mein|urdu\s+me|urdu\s+tarjuma|urdu\s+translation|to\s+urdu|for\s+urdu)\b/i,
+      /\b(pura\s+khutba|poora\s+khutba|mukammal\s+khutba|khutba\s+share|share\s+kro|share\s+karo|batao|bataiye|batayein|sunao|dikhao|bhejo|parhao|parhein)\b/i
+    ];
+    if (explicitUrduRequests.some((p) => p.test(lower))) {
+      return 'urdu';
+    }
+
+    // 2.5 Explicit request for English
+    const explicitEnglishRequests = [
+      /\b(in\s+english|with\s+english|english\s+translation|to\s+english)\b/i
+    ];
+    if (explicitEnglishRequests.some((p) => p.test(lower))) {
+      return 'english';
+    }
+
+    // 3. Strong English indicators take priority for Latin text
     const englishPatterns = [
       /\bwhat\b/, /\bhow\b/, /\bwhy\b/, /\bexplain\b/, /\bwho\b/, /\bwhich\b/,
       /\bdescribe\b/, /\btell\b/, /\bwhere\b/, /\bwhen\b/, /\bprinciples\b/,
@@ -32,17 +49,17 @@ export class LanguageDetector {
       return 'english';
     }
 
-    // 3. Check for distinct Roman Urdu grammatical constructs (requires 2+ markers or strong Urdu verb)
+    // 4. Check for distinct Roman Urdu grammatical constructs
     const distinctUrduPhrases = [
       /\bke bare mein\b/, /\bki fazilat\b/, /\bka matlab\b/, /\bkya hai\b/, /\bkya hain\b/,
       /\bkaise hai\b/, /\bkyun hai\b/, /\bbatao\b/, /\bbataiye\b/, /\bbatayein\b/,
-      /\bfarmaya\b/, /\bfarmate\b/
+      /\bfarmaya\b/, /\bfarmate\b/, /\bhai\b/, /\bhain\b/, /\bkaro\b/, /\bkro\b/
     ];
     if (distinctUrduPhrases.some((pattern) => pattern.test(lower))) {
       return 'urdu';
     }
 
-    // 4. Fallback to user explicit preference if provided
+    // 5. Fallback to user explicit preference if provided
     if (preferredLanguage) {
       return preferredLanguage;
     }

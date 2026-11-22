@@ -223,7 +223,8 @@ function detectUserIntent(query: string): 'name_only' | 'summary' | 'full_text' 
   // Full text / Content requests
   if (
     /\b(full|complete|entire|unabridged|whole text|read full|read completely|content|text of|what was the content|show me the content|what is the content|what was written|read the letter|read the sermon)\b/i.test(q) ||
-    /مکمل|پورا|تمام متن|متن|کیا لکھا ہے/i.test(q)
+    /\b(pura|poora|mukammal|share\s*kro|share\s*karo|dikhao|sunao|translation|tarjuma|urdu\s*translation|with\s*urdu|show\s*me\s*with)\b/i.test(q) ||
+    /مکمل|پورا|تمام متن|متن|کیا لکھا ہے|ترجمہ/i.test(q)
   ) {
     return 'full_text';
   }
@@ -661,6 +662,7 @@ Which section or discourse would you like to explore today?`;
     const hasReferentialDependency =
       /^(yes|yeah|sure|yep|yup|ok|okay|please|read|show|full text|complete)$/i.test(request.message.trim()) ||
       /\b(this|that|it|above|previous|earlier|them|he|she|his|her|its|same|another|next|more)\b/i.test(request.message) ||
+      /\b(pura|poora|mukammal|share\s*kro|share\s*karo|sunao|batao|dikhao|with\s*urdu|in\s*urdu|urdu\s*translation|urdu\s*tarjuma)\b/i.test(request.message) ||
       /(اس کا|اس کے|اس کی|اوپر والے|پچھلے|پہلے والے|مزید|دوسرا)/.test(request.message);
 
     const searchReadyQuery = await queryRewriter.rewrite(
@@ -690,8 +692,19 @@ Which section or discourse would you like to explore today?`;
       searchReadyQuery
     );
 
-    // 6. Build structured citations
+    // 6. Build structured citations and ensure explicit/contextual passage is pinned to Rank 1
     const citations = CitationBuilder.buildCitations(retrievedDocs);
+    if (explicitPassage && citations.length > 0) {
+      const explicitNum = (explicitPassage as any).number !== undefined ? (explicitPassage as any).number : (explicitPassage as any).passageNumber;
+      const explicitType = (explicitPassage as any).type || (explicitPassage as any).passageType;
+      const idx = citations.findIndex(
+        (c) => c.passageNumber === explicitNum && (!explicitType || c.passageType === explicitType)
+      );
+      if (idx > 0) {
+        const [exactCitation] = citations.splice(idx, 1);
+        citations.unshift(exactCitation);
+      }
+    }
 
     // 7. Detect precise user intent to format context and prompt
     const userIntent = detectUserIntent(request.message);
@@ -974,6 +987,19 @@ ${urduText ? `\n**Urdu Translation:**\n«${urduText}»` : ''}`;
     if (citations.length > 0 && !cleanAnswer.includes('Book Reference') && !cleanAnswer.includes('کتابی حوالہ') && !cleanAnswer.includes('ماخذ:')) {
       let topCitation = citations[0];
       let topDoc = retrievedDocs[0];
+
+      // Prioritize explicitly requested / contextually resolved passage
+      if (explicitPassage) {
+        const explicitNum = (explicitPassage as any).number !== undefined ? (explicitPassage as any).number : (explicitPassage as any).passageNumber;
+        const explicitType = (explicitPassage as any).type || (explicitPassage as any).passageType;
+        const matchIdx = retrievedDocs.findIndex(
+          (d) => d.metadata.passageNumber === explicitNum && (!explicitType || d.metadata.passageType === explicitType)
+        );
+        if (matchIdx !== -1) {
+          topDoc = retrievedDocs[matchIdx];
+          topCitation = citations.find(c => c.passageNumber === explicitNum && (!explicitType || c.passageType === explicitType)) || citations[0];
+        }
+      }
 
       // Align citation to discourse explicitly mentioned in the response if found
       const discourseMatch = cleanAnswer.match(/\b(sermon|letter|saying|خطبہ|مکتوب|حکمت)\s*#?\s*(\d+)\b/i);
