@@ -1,7 +1,12 @@
+import crypto from 'crypto';
+import { cookies } from 'next/headers';
 import NextAuth from 'next-auth';
 import CredentialsProvider from 'next-auth/providers/credentials';
 import { userRepository } from '../db/repositories/user.repository';
 import bcrypt from 'bcryptjs';
+import { signGuestId, verifyGuestId } from '../lib/security';
+
+const GUEST_COOKIE_NAME = 'nahj_guest_id';
 
 export const { handlers, auth, signIn, signOut } = NextAuth({
   trustHost: true,
@@ -17,7 +22,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
           return null;
         }
 
-        const email = credentials.email as string;
+        const email = (credentials.email as string).trim().toLowerCase();
         const password = credentials.password as string;
 
         const user = await userRepository.findByEmail(email);
@@ -66,20 +71,60 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
     signIn: '/login',
     error: '/login',
   },
-  secret: process.env.NEXTAUTH_SECRET || 'nahj-al-balagha-secure-secret-key-at-least-32-chars-long',
+  secret:
+    process.env.NEXTAUTH_SECRET ||
+    process.env.AUTH_SECRET ||
+    (process.env.NODE_ENV !== 'production'
+      ? 'nahj-dev-only-ephemeral-fallback-secret-32chars'
+      : undefined),
 });
 
-// Helper to get userId from session or fallback to mock user for dev/demo if not signed in
-export async function getSessionUserId(): Promise<string> {
+/**
+ * Returns the authenticated user's ID, or null if exploring as a guest.
+ */
+export async function getAuthenticatedUserId(): Promise<string | null> {
   try {
     const session = await auth();
     if (session?.user?.id) {
       return session.user.id;
     }
   } catch {
-    // Auth session check fallback
+    // Session unavailable
+  }
+  return null;
+}
+
+/**
+ * Returns the authenticated user's ID or an isolated, HMAC-signed HTTP-only per-browser guest ID.
+ * Prevents cross-user IDOR exposure on shared anonymous sessions.
+ */
+export async function getSessionUserId(): Promise<string> {
+  const authedId = await getAuthenticatedUserId();
+  if (authedId) {
+    return authedId;
   }
 
-  // Consistent demo/guest user ID to allow instant, seamless exploration without mandatory sign-in friction
-  return '65a000000000000000000001';
+  try {
+    const cookieStore = await cookies();
+    const existing = verifyGuestId(cookieStore.get(GUEST_COOKIE_NAME)?.value);
+    if (existing) {
+      return existing;
+    }
+
+    const newGuestId = crypto.randomBytes(12).toString('hex');
+    try {
+      cookieStore.set(GUEST_COOKIE_NAME, signGuestId(newGuestId), {
+        httpOnly: true,
+        sameSite: 'lax',
+        secure: process.env.NODE_ENV === 'production',
+        path: '/',
+        maxAge: 30 * 24 * 60 * 60,
+      });
+    } catch {
+      // Read-only rendering contexts cannot mutate cookies; ephemeral ID still isolates this request
+    }
+    return newGuestId;
+  } catch {
+    return crypto.randomBytes(12).toString('hex');
+  }
 }

@@ -3,6 +3,7 @@ import { getSessionUserId } from '@/config/auth';
 import { conversationRepository } from '@/db/repositories/conversation.repository';
 import { ChatFeedbackSchema } from '@/types/conversation.types';
 import { successResponse, errorResponse, formatZodError } from '@/lib/response';
+import { isValidObjectId, safeErrorResponse } from '@/lib/security';
 
 export async function POST(req: NextRequest) {
   try {
@@ -12,6 +13,11 @@ export async function POST(req: NextRequest) {
 
     if (!validated.success) {
       return errorResponse(formatZodError(validated.error) || 'Invalid feedback', 400);
+    }
+
+    if (!isValidObjectId(validated.data.messageId)) {
+      // Ephemeral client-only message ID (offline DB fallback): acknowledge gracefully without DB error
+      return successResponse({ recorded: true });
     }
 
     const ok = await conversationRepository.setFeedback(
@@ -24,7 +30,7 @@ export async function POST(req: NextRequest) {
     );
 
     return successResponse({ recorded: ok });
-  } catch (err: any) {
-    return errorResponse(err.message, 500);
+  } catch (err: unknown) {
+    return safeErrorResponse(err, 'ChatFeedbackPOST');
   }
 }

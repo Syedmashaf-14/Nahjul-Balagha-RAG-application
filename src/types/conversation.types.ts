@@ -62,10 +62,16 @@ export interface IMessage {
 
 // ─── Chat Request / Response ─────────────────────────────────────────────────
 
+const SAFE_IMAGE_DATA_URL_REGEX = /^data:image\/(png|jpeg|jpg|webp|gif);base64,[A-Za-z0-9+/=\s]+$/i;
+
 export const ChatRequestSchema = z.object({
-  conversationId: z.string().optional(),
+  conversationId: z.string().max(100).optional(),
   message: z.string().min(1).max(5000),
-  image: z.string().optional(), // Base64 Data URL or image URL for multimodal vision analysis
+  image: z
+    .string()
+    .max(11_000_000, 'Image exceeds maximum 8MB upload limit')
+    .regex(SAFE_IMAGE_DATA_URL_REGEX, 'Image must be a valid PNG, JPEG, WebP, or GIF base64 Data URL')
+    .optional(),
   passageRef: PassageRefSchema.optional(),
   overrides: z.object({
     language: z.enum(['arabic', 'english', 'urdu']).optional(),

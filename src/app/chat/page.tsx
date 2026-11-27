@@ -35,6 +35,109 @@ interface Message {
 
 const STORAGE_ACTIVE_CONV = 'nahj_active_conversation_id';
 
+function renderInlineMarkdown(text: string): React.ReactNode[] {
+  const nodes: React.ReactNode[] = [];
+  const tokenRx = /(\*\*[^*]+\*\*|\*[^*\n]+\*)/g;
+  let lastIndex = 0;
+  let key = 0;
+  for (const match of text.matchAll(tokenRx)) {
+    const idx = match.index ?? 0;
+    if (idx > lastIndex) {
+      nodes.push(text.slice(lastIndex, idx));
+    }
+    const token = match[0];
+    if (token.startsWith('**') && token.endsWith('**')) {
+      nodes.push(
+        <strong key={key++} className="font-bold">
+          {token.slice(2, -2)}
+        </strong>
+      );
+    } else if (token.startsWith('*') && token.endsWith('*')) {
+      nodes.push(
+        <em key={key++} className="italic">
+          {token.slice(1, -1)}
+        </em>
+      );
+    }
+    lastIndex = idx + token.length;
+  }
+  if (lastIndex < text.length) {
+    nodes.push(text.slice(lastIndex));
+  }
+  return nodes;
+}
+
+/**
+ * XSS-safe lightweight Markdown renderer converting headings, blockquotes, lists, dividers,
+ * bold, and italic into pure React elements without dangerouslySetInnerHTML.
+ */
+function FormattedMessageContent({ content }: { content: string }) {
+  const cleaned = (content || '')
+    .replace(/(?:^|\n)\s*(?:---+\s*\n+)?\s*\*{0,2}\s*(?:FOLLOW[-_\s]*UPS?|TOPICS)\b\s*:?[\s\S]*$/i, '')
+    .trim();
+
+  const lines = cleaned.split('\n');
+  const elements: React.ReactNode[] = [];
+  let key = 0;
+
+  for (const line of lines) {
+    const trimmed = line.trim();
+    if (!trimmed) {
+      elements.push(<div key={key++} className="h-2" />);
+      continue;
+    }
+    if (/^---+$/.test(trimmed)) {
+      elements.push(<hr key={key++} className="my-3 border-[#ECE7DE]" />);
+      continue;
+    }
+    if (trimmed.startsWith('### ')) {
+      elements.push(
+        <h3 key={key++} className="text-sm md:text-base font-bold text-[#143E2E] mt-2 mb-1">
+          {renderInlineMarkdown(trimmed.slice(4))}
+        </h3>
+      );
+      continue;
+    }
+    if (trimmed.startsWith('## ')) {
+      elements.push(
+        <h2 key={key++} className="text-base font-bold text-[#143E2E] mt-2 mb-1">
+          {renderInlineMarkdown(trimmed.slice(3))}
+        </h2>
+      );
+      continue;
+    }
+    if (trimmed.startsWith('>')) {
+      const quoteText = trimmed.replace(/^>\s*/, '');
+      elements.push(
+        <blockquote
+          key={key++}
+          className="border-l-2 border-[#143E2E]/40 pl-3 py-0.5 my-1 text-[#2E3B33] bg-[#FBF9F5] rounded-r-lg"
+        >
+          {renderInlineMarkdown(quoteText)}
+        </blockquote>
+      );
+      continue;
+    }
+    if (/^[-*]\s+/.test(trimmed)) {
+      const itemText = trimmed.replace(/^[-*]\s+/, '');
+      elements.push(
+        <div key={key++} className="flex items-start gap-2 pl-1">
+          <span className="text-[#143E2E] mt-0.5">•</span>
+          <div className="flex-1">{renderInlineMarkdown(itemText)}</div>
+        </div>
+      );
+      continue;
+    }
+    elements.push(
+      <p key={key++} className="leading-relaxed">
+        {renderInlineMarkdown(line)}
+      </p>
+    );
+  }
+
+  return <div className="space-y-1">{elements}</div>;
+}
+
 const INITIAL_WELCOME_MESSAGE: Message = {
   id: 'welcome',
   role: 'assistant',
@@ -174,10 +277,14 @@ function ChatContent() {
     clearImage();
     setLoading(true);
 
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 35000);
+
     try {
       const res = await fetch('/api/chat', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
+        signal: controller.signal,
         body: JSON.stringify({
           message: text,
           image: currentImage || undefined,
@@ -186,7 +293,7 @@ function ChatContent() {
       });
 
       const data = await res.json();
-      if (data.success && data.data) {
+      if (res.ok && data.success && data.data) {
         const activeId = conversationId || data.data.conversationId;
         if (activeId) {
           setConversationId(activeId);
@@ -216,21 +323,26 @@ function ChatContent() {
             id: Date.now().toString(),
             role: 'assistant',
             content:
+              data?.error ||
               'I apologize, but an error occurred while connecting to the knowledge base. Please verify your query or try again.',
           },
         ]);
       }
-    } catch (err) {
+    } catch (err: any) {
       console.error('Chat error:', err);
+      const isTimeout = err?.name === 'AbortError';
       setMessages((prev) => [
         ...prev,
         {
           id: Date.now().toString(),
           role: 'assistant',
-          content: 'An unexpected connection error occurred. Please try again.',
+          content: isTimeout
+            ? 'The request took longer than expected to respond. Please try sending your question again.'
+            : 'An unexpected connection error occurred. Please try again.',
         },
       ]);
     } finally {
+      clearTimeout(timeoutId);
       setLoading(false);
     }
   };
@@ -360,7 +472,11 @@ function ChatContent() {
                 </div>
               )}
 
-              <div className="whitespace-pre-wrap">{msg.content}</div>
+              {msg.role === 'assistant' ? (
+                <FormattedMessageContent content={msg.content} />
+              ) : (
+                <div className="whitespace-pre-wrap">{msg.content}</div>
+              )}
 
               {/* Disclaimer if context was insufficient */}
               {msg.disclaimer && (

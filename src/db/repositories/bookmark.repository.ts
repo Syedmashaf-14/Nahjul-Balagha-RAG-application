@@ -2,6 +2,7 @@ import { connectDB } from '../../config/database';
 import { BookmarkModel, IBookmarkDocument } from '../models/bookmark.model';
 import { CollectionModel } from '../models/collection.model';
 import { CreateBookmarkInput } from '../../types/api.types';
+import { escapeRegex } from '../../lib/security';
 
 export class BookmarkRepository {
   async create(userId: string, data: CreateBookmarkInput): Promise<IBookmarkDocument> {
@@ -12,9 +13,10 @@ export class BookmarkRepository {
     });
 
     if (data.collectionId) {
-      await CollectionModel.findByIdAndUpdate(data.collectionId, {
-        $inc: { bookmarkCount: 1 },
-      }).exec();
+      await CollectionModel.findOneAndUpdate(
+        { _id: data.collectionId, userId },
+        { $inc: { bookmarkCount: 1 } }
+      ).exec();
     }
 
     return bookmark;
@@ -67,9 +69,10 @@ export class BookmarkRepository {
     await connectDB();
     const bookmark = await BookmarkModel.findOneAndDelete({ _id: id, userId }).exec();
     if (bookmark && bookmark.collectionId) {
-      await CollectionModel.findByIdAndUpdate(bookmark.collectionId, {
-        $inc: { bookmarkCount: -1 },
-      }).exec();
+      await CollectionModel.findOneAndUpdate(
+        { _id: bookmark.collectionId, userId },
+        { $inc: { bookmarkCount: -1 } }
+      ).exec();
       return true;
     }
     return !!bookmark;
@@ -77,13 +80,16 @@ export class BookmarkRepository {
 
   async search(userId: string, term: string): Promise<IBookmarkDocument[]> {
     await connectDB();
+    const safeTerm = escapeRegex(term.trim());
+    if (!safeTerm) return [];
+    const safeRx = new RegExp(safeTerm, 'i');
     return BookmarkModel.find({
       userId,
       $or: [
-        { title: { $regex: term, $options: 'i' } },
-        { translationText: { $regex: term, $options: 'i' } },
-        { note: { $regex: term, $options: 'i' } },
-        { tags: { $in: [new RegExp(term, 'i')] } },
+        { title: { $regex: safeTerm, $options: 'i' } },
+        { translationText: { $regex: safeTerm, $options: 'i' } },
+        { note: { $regex: safeTerm, $options: 'i' } },
+        { tags: { $in: [safeRx] } },
       ],
     })
       .limit(30)

@@ -1,16 +1,27 @@
 import { NextRequest } from 'next/server';
 import { getSessionUserId } from '@/config/auth';
+import { OPENROUTER_TEXT_MODELS } from '@/config/llm';
 import { conversationRepository } from '@/db/repositories/conversation.repository';
 import { ragService } from '@/rag/generation/rag-service';
 import { ensureKnowledgeBaseSeeded } from '@/ingestion/seed-runner';
 import { ChatRequestSchema, ChatResponsePayload } from '@/types/conversation.types';
 import { successResponse, errorResponse, formatZodError } from '@/lib/response';
+import { checkRateLimit, isValidObjectId, safeErrorResponse } from '@/lib/security';
 
 // Seed knowledge base on initial boot
 let isSeeded = false;
 
 export async function POST(req: NextRequest) {
+  const startTime = Date.now();
   try {
+    const rate = await checkRateLimit(req, 'chat');
+    if (!rate.allowed) {
+      return errorResponse(
+        `Too many requests. Please wait ${rate.retryAfterSec} seconds and try again.`,
+        429
+      );
+    }
+
     if (!isSeeded) {
       await ensureKnowledgeBaseSeeded();
       isSeeded = true;
@@ -29,12 +40,10 @@ export async function POST(req: NextRequest) {
     let conversationSummary: string | null = null;
 
     try {
-      // Create a new conversation if not specified
-      if (!conversationId) {
+      // Only reuse conversationId if it is a valid MongoDB ObjectId belonging to this user
+      if (!conversationId || !isValidObjectId(conversationId)) {
         const title =
-          message.length > 50
-            ? `${message.substring(0, 47)}...`
-            : message;
+          message.length > 50 ? `${message.substring(0, 47)}...` : message;
 
         const newConv = await conversationRepository.createConversation({
           userId,
@@ -43,9 +52,20 @@ export async function POST(req: NextRequest) {
           passageRef,
         });
         conversationId = newConv._id.toString();
+      } else {
+        const existingConv = await conversationRepository.findById(conversationId, userId);
+        if (!existingConv) {
+          // Do not allow writing into another user's conversationId; start a fresh one
+          const newConv = await conversationRepository.createConversation({
+            userId,
+            title: message.length > 50 ? `${message.substring(0, 47)}...` : message,
+            type: passageRef ? 'passage_exploration' : 'general',
+            passageRef,
+          });
+          conversationId = newConv._id.toString();
+        }
       }
 
-      // Record user message in MongoDB
       await conversationRepository.addMessage({
         conversationId,
         userId,
@@ -54,7 +74,6 @@ export async function POST(req: NextRequest) {
         imageUrl: image || null,
       });
 
-      // Fetch conversation summary or recent messages to provide sliding conversational memory
       const recentMessages = await conversationRepository.getMessages(conversationId, userId, 6);
       conversationSummary = recentMessages
         .map((m) => {
@@ -83,19 +102,22 @@ export async function POST(req: NextRequest) {
     // Record assistant's grounded response in MongoDB with exact citations
     let messageId = Date.now().toString();
     try {
-      const savedAssistantMsg = await conversationRepository.addMessage({
-        conversationId,
-        userId,
-        role: 'assistant',
-        content: ragResult.answer,
-        citations: ragResult.citations,
-        metadata: {
-          model: 'openai/gpt-4o-mini',
-          personalizationApplied: true,
-          documentsRetrieved: ragResult.citations.length,
-        },
-      });
-      messageId = savedAssistantMsg._id.toString();
+      if (isValidObjectId(conversationId)) {
+        const savedAssistantMsg = await conversationRepository.addMessage({
+          conversationId,
+          userId,
+          role: 'assistant',
+          content: ragResult.answer,
+          citations: ragResult.citations,
+          metadata: {
+            model: process.env.LLM_MODEL || OPENROUTER_TEXT_MODELS[0],
+            personalizationApplied: true,
+            documentsRetrieved: ragResult.citations.length,
+            latencyMs: Date.now() - startTime,
+          },
+        });
+        messageId = savedAssistantMsg._id.toString();
+      }
     } catch (dbErr) {
       console.warn('MongoDB message persistence skipped (offline/connecting):', (dbErr as any)?.message);
     }
@@ -112,8 +134,7 @@ export async function POST(req: NextRequest) {
     };
 
     return successResponse(payload);
-  } catch (err: any) {
-    console.error('Chat API Error:', err);
-    return errorResponse(err.message || 'Error processing chat query', 500);
+  } catch (err: unknown) {
+    return safeErrorResponse(err, 'ChatAPI', 'Error processing chat query. Please try again.');
   }
 }

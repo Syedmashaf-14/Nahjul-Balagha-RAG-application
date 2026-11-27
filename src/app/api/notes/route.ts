@@ -3,15 +3,20 @@ import { getSessionUserId } from '@/config/auth';
 import { noteRepository } from '@/db/repositories/note.repository';
 import { CreateNoteSchema } from '@/types/api.types';
 import { successResponse, errorResponse, formatZodError } from '@/lib/response';
+import { isValidObjectId, normalizePagination, safeErrorResponse } from '@/lib/security';
 
 export async function GET(req: NextRequest) {
   try {
     const userId = await getSessionUserId();
     const searchParams = req.nextUrl.searchParams;
-    const page = parseInt(searchParams.get('page') || '1', 10);
-    const limit = parseInt(searchParams.get('limit') || '20', 10);
-    const collectionId = searchParams.get('collectionId') || undefined;
-    const q = searchParams.get('q');
+    const { page, limit } = normalizePagination(
+      searchParams.get('page'),
+      searchParams.get('limit'),
+      50
+    );
+    const rawCollectionId = searchParams.get('collectionId');
+    const collectionId = rawCollectionId && isValidObjectId(rawCollectionId) ? rawCollectionId : undefined;
+    const q = searchParams.get('q')?.trim();
 
     if (q) {
       const searchResults = await noteRepository.search(userId, q);
@@ -20,8 +25,8 @@ export async function GET(req: NextRequest) {
 
     const result = await noteRepository.listByUser(userId, { page, limit, collectionId });
     return successResponse(result);
-  } catch (err: any) {
-    return errorResponse(err.message, 500);
+  } catch (err: unknown) {
+    return safeErrorResponse(err, 'NotesGET');
   }
 }
 
@@ -35,9 +40,13 @@ export async function POST(req: NextRequest) {
       return errorResponse(formatZodError(validated.error) || 'Invalid note data', 400);
     }
 
+    if (validated.data.collectionId && !isValidObjectId(validated.data.collectionId)) {
+      return errorResponse('Invalid collection identifier', 400);
+    }
+
     const note = await noteRepository.create(userId, validated.data);
     return successResponse(note, 201);
-  } catch (err: any) {
-    return errorResponse(err.message, 500);
+  } catch (err: unknown) {
+    return safeErrorResponse(err, 'NotesPOST');
   }
 }

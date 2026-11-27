@@ -4,15 +4,22 @@ import { ensureKnowledgeBaseSeeded } from '@/ingestion/seed-runner';
 import { SEED_PASSAGES } from '@/ingestion/seed-data';
 import { PassageType, RetrievedDocument } from '@/types/passage.types';
 import { successResponse, errorResponse } from '@/lib/response';
+import { checkRateLimit, normalizePagination, safeErrorResponse } from '@/lib/security';
 
 export async function GET(req: NextRequest) {
   try {
+    const rate = await checkRateLimit(req, 'search');
+    if (!rate.allowed) {
+      return errorResponse(`Too many search requests. Retry in ${rate.retryAfterSec}s.`, 429);
+    }
+
     await ensureKnowledgeBaseSeeded();
 
     const searchParams = req.nextUrl.searchParams;
-    const query = searchParams.get('q')?.trim();
+    const rawQuery = searchParams.get('q')?.trim();
+    const query = rawQuery ? rawQuery.slice(0, 300) : undefined;
     const type = (searchParams.get('type') as PassageType) || undefined;
-    const limit = parseInt(searchParams.get('limit') || '50', 10);
+    const { limit } = normalizePagination('1', searchParams.get('limit') || '50', 100);
 
     let docs: RetrievedDocument[] = [];
     const seen = new Set<string>();
@@ -142,7 +149,7 @@ export async function GET(req: NextRequest) {
     }
 
     return successResponse(docs);
-  } catch (err: any) {
-    return errorResponse(err.message, 500);
+  } catch (err: unknown) {
+    return safeErrorResponse(err, 'PassagesSearchGET');
   }
 }

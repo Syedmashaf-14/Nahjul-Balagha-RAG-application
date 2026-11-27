@@ -1,4 +1,4 @@
-﻿import { RetrievedDocument, PassageType } from '../../types/passage.types';
+import { RetrievedDocument, PassageType } from '../../types/passage.types';
 import canonicalPassagesJson from '../../ingestion/canonical-passages.json';
 
 export interface EntityMatch {
@@ -29,9 +29,9 @@ export const HISTORICAL_ENTITIES: EntityMatch[] = [
       'mistress of paradise', 'mistress of the worlds', 'chief of women',
       'daughter of prophet', 'daughter of messenger', 'sayyidatu nisa al-alamin',
       'mother of the imams', 'mother of hasan and husayn', 'mother of hassan',
-      'Ø¨Ø¶Ø¹Ûƒ Ø§Ù„Ø±Ø³ÙˆÙ„', 'Ø®Ø§ØªÙˆÙ† Ø¬Ù†Øª', 'Ø³ÛŒØ¯Û Ú©Ø§Ø¦Ù†Ø§Øª', 'Ù…Ø§Ø¯Ø± Ø­Ø³Ù†ÛŒÙ†', 'Ø³ÛŒØ¯Ûƒ Ø§Ù„Ù†Ø³Ø§Ø¡ Ø§Ù„Ø¹Ø§Ù„Ù…ÛŒÙ†',
-      'ÙØ§Ø·Ù…Ø©', 'ÙØ§Ø·Ù…Û', 'Ø­Ø¶Ø±Øª ÙØ§Ø·Ù…Û', 'Ø³ÙŠØ¯Ø© Ø§Ù„Ù†Ø³Ø§Ø¡', 'Ø§Ù„Ø²Ù‡Ø±Ø§Ø¡', 'Ø²ÛØ±Ø§Ø¡', 'Ø¨ØªÙˆÙ„', 'Ø¯ÙÙ† ÙØ§Ø·Ù…Û',
-      'ÙØ§Ø·Ù…Ûƒ Ø§Ù„Ø²ÛØ±Ø§Ø¡', 'Ø³ÛŒØ¯Û ÙØ§Ø·Ù…Û', 'Ø¯Ø®ØªØ± Ø±Ø³ÙˆÙ„', 'Ø¨Ù†Øª Ø±Ø³ÙˆÙ„', 'ÙØ§Ø·Ù…Û Ø²ÛØ±Ø§Ø¡'
+      'بضعۃ الرسول', 'خاتون جنت', 'سیدہ کائنات', 'مادر حسنین', 'سیدۃ النساء العالمین',
+      'فاطمة', 'فاطمہ', 'حضرت فاطمہ', 'سيدة النساء', 'الزهراء', 'زہراء', 'بتول', 'دفن فاطمہ',
+      'فاطمۃ الزہراء', 'سیدہ فاطمہ', 'دختر رسول', 'بنت رسول', 'فاطمہ زہراء'
     ],
   },
   {
@@ -54,8 +54,8 @@ export const HISTORICAL_ENTITIES: EntityMatch[] = [
       'karbala', 'battle of karbala', 'master of martyrs', 'chief of martyrs',
       'prince of martyrs', 'grandson of prophet', 'grandson of messenger',
       'son of fatima', 'son of ali and fatima', 'third imam',
-      'Ø´ÛÛŒØ¯ Ú©Ø±Ø¨Ù„Ø§', 'Ú©Ø±Ø¨Ù„Ø§', 'Ø³ÛŒØ¯ Ø§Ù„Ø´ÛØ¯Ø§Ø¡ Ø­Ø³ÛŒÙ†',
-      'Ø­Ø³ÛŒÙ†', 'Ø§Ù…Ø§Ù… Ø­Ø³ÛŒÙ†', 'Ø³ÛŒØ¯ Ø§Ù„Ø´ÛØ¯Ø§Ø¡', 'Ø­Ø³ÛŒÙ† Ø¨Ù† Ø¹Ù„ÛŒ', 'Ø§Ù…Ø§Ù… Ø­Ø³ÛŒÙ†Ø‘'
+      'شہید کربلا', 'کربلا', 'سید الشہداء حسین',
+      'حسین', 'امام حسین', 'سید الشہداء', 'حسین بن علی', 'امام حسینؑ'
     ],
   },
   {
@@ -73,8 +73,8 @@ export const HISTORICAL_ENTITIES: EntityMatch[] = [
       'things mentioned about imam hasan', 'things mentioned about imam hassan',
       'about imam hasan', 'about imam hassan',
       // Extended aliases
-      'al-mujtaba', 'mujtaba', 'Ø§Ù„Ù…Ø¬ØªØ¨ÛŒ', 'second imam', 'elder son of ali',
-      'Ø§Ù…Ø§Ù… Ø­Ø³Ù†', 'Ø­Ø³Ù† Ø¨Ù† Ø¹Ù„ÛŒ', 'Ø§Ù…Ø§Ù… Ø­Ø³Ù† Ù…Ø¬ØªØ¨ÛŒÙ°', 'Ø§Ù…Ø§Ù… Ø­Ø³Ù†Ø‘', 'Ø§Ù…Ø§Ù… Ù…Ø¬ØªØ¨ÛŒÙ°'
+      'al-mujtaba', 'mujtaba', 'المجتبی', 'second imam', 'elder son of ali',
+      'امام حسن', 'حسن بن علی', 'امام حسن مجتبیٰ', 'امام حسنؑ', 'امام مجتبیٰ'
     ],
   },
   {
@@ -98,7 +98,7 @@ export const HISTORICAL_ENTITIES: EntityMatch[] = [
       'imam e zaman', 'imam-e-zaman', 'imam zaman', 'prophecy of mahdi', 'promised mahdi',
       'things mentioned about imam mahdi', 'things mentioned about imam e zamana',
       'about imam mahdi', 'about imam e zamana', 'about imam zamana',
-      'Ø§Ù…Ø§Ù… Ø²Ù…Ø§Ù†Û', 'Ø§Ù…Ø§Ù… Ù…ÛØ¯ÛŒ', 'Ù…ÛØ¯ÛŒ', 'Ù‚Ø§Ø¦Ù…', 'Ø§Ù„Ù‚Ø§Ø¦Ù…', 'Ø­Ø¬Øª', 'Ø­Ø¬Ûƒ Ø§Ù„Ù„Û', 'Ø§Ù…Ø§Ù… ÙˆÙ‚Øª', 'ØµØ§Ø­Ø¨ Ø§Ù„Ø²Ù…Ø§Ù†', 'ØºÛŒØ¨Øª', 'Ø¨Ø§Ø±ÛÙˆÛŒÚº Ø§Ù…Ø§Ù…', 'Ø¨Ø§Ø±Ú¾ÙˆÛŒÚº Ø§Ù…Ø§Ù…', 'Ø§Ù…Ø§Ù… Ø²Ù…Ø§Ù†Û Ø¹Ø¬', 'Ø­Ø¶Ø±Øª Ù…ÛØ¯ÛŒ', 'Ù‚Ø§Ø¦Ù… Ø¢Ù„ Ù…Ø­Ù…Ø¯'
+      'امام زمانہ', 'امام مہدی', 'مہدی', 'قائم', 'القائم', 'حجت', 'حجۃ اللہ', 'امام وقت', 'صاحب الزمان', 'غیبت', 'بارہویں امام', 'بارھویں امام', 'امام زمانہ عج', 'حضرت مہدی', 'قائم آل محمد'
     ],
   },
   {
@@ -112,8 +112,8 @@ export const HISTORICAL_ENTITIES: EntityMatch[] = [
       // Extended aliases
       'seal of prophets', 'seal of prophethood', 'khatam ul anbiya', 'khatam al anbiya',
       'last prophet', 'final prophet', 'prophet of mercy', 'mercy to worlds',
-      'Ø®Ø§ØªÙ… Ø§Ù„Ø§Ù†Ø¨ÛŒØ§Ø¡', 'Ù†Ø¨ÛŒ Ø¢Ø®Ø± Ø§Ù„Ø²Ù…Ø§Ù†', 'Ø³Ø±ÙˆØ± Ú©Ø§Ø¦Ù†Ø§Øª', 'Ø±Ø­Ù…Ûƒ Ù„Ù„Ø¹Ø§Ù„Ù…ÛŒÙ†', 'Ø®ØªÙ… Ù†Ø¨ÙˆØª',
-      'Ø±Ø³ÙˆÙ„ Ø§Ù„Ù„Û', 'Ù¾ÛŒØºÙ…Ø¨Ø± Ø§Ú©Ø±Ù…', 'Ø®Ø§ØªÙ… Ø§Ù„Ù†Ø¨ÛŒÛŒÙ†', 'Ù†Ø¨ÛŒ Ú©Ø±ÛŒÙ…', 'Ø±Ø³ÙˆÙ„ Ø®Ø¯Ø§'
+      'خاتم الانبیاء', 'نبی آخر الزمان', 'سرور کائنات', 'رحمۃ للعالمین', 'ختم نبوت',
+      'رسول اللہ', 'پیغمبر اکرم', 'خاتم النبیین', 'نبی کریم', 'رسول خدا'
     ],
   },
   {
@@ -122,7 +122,7 @@ export const HISTORICAL_ENTITIES: EntityMatch[] = [
     passageNumbers: [28],
     canonicalTerms: [
       'hamzah', 'hamza', 'sayyid al-shuhada hamzah', 'asadullah', 'uncle hamzah',
-      'Ø­Ù…Ø²Û', 'Ø­Ù…Ø²Û Ø¨Ù† Ø¹Ø¨Ø¯ Ø§Ù„Ù…Ø·Ù„Ø¨', 'Ø³ÛŒØ¯ Ø§Ù„Ø´ÛØ¯Ø§Ø¡ Ø­Ù…Ø²Û'
+      'حمزہ', 'حمزہ بن عبد المطلب', 'سید الشہداء حمزہ'
     ],
   },
   {
@@ -131,7 +131,7 @@ export const HISTORICAL_ENTITIES: EntityMatch[] = [
     passageNumbers: [28, 23],
     canonicalTerms: [
       'jafar al-tayyar', 'ja\'far al-tayyar', 'jafar', 'dhu al-janahayn',
-      'two wings in paradise', 'Ø¬Ø¹ÙØ± Ø·ÛŒØ§Ø±', 'Ø¬Ø¹ÙØ± Ø¨Ù† Ø§Ø¨ÛŒ Ø·Ø§Ù„Ø¨'
+      'two wings in paradise', 'جعفر طیار', 'جعفر بن ابی طالب'
     ],
   },
   {
@@ -140,7 +140,7 @@ export const HISTORICAL_ENTITIES: EntityMatch[] = [
     passageNumbers: [11],
     canonicalTerms: [
       'muhammad ibn al-hanafiyyah', 'ibn al-hanafiyyah', 'hanafiyyah', 'banner of jamal',
-      'Ù…Ø­Ù…Ø¯ Ø¨Ù† Ø§Ù„Ø­Ù†ÙÛŒÛ', 'Ø§Ø¨Ù† Ø­Ù†ÙÛŒÛ'
+      'محمد بن الحنفیہ', 'ابن حنفیہ'
     ],
   },
   {
@@ -149,7 +149,7 @@ export const HISTORICAL_ENTITIES: EntityMatch[] = [
     passageNumbers: [27, 34, 68],
     canonicalTerms: [
       'muhammad ibn abi bakr', 'muhammad bin abi bakr', 'martyrdom of muhammad ibn abi bakr',
-      'Ù…Ø­Ù…Ø¯ Ø¨Ù† Ø§Ø¨ÛŒ Ø¨Ú©Ø±'
+      'محمد بن ابی بکر'
     ],
   },
   {
@@ -157,7 +157,7 @@ export const HISTORICAL_ENTITIES: EntityMatch[] = [
     passageType: 'letter',
     passageNumbers: [18, 22, 35, 72, 240],
     canonicalTerms: [
-      'ibn abbas', 'abdullah ibn abbas', 'abdullah bin abbas', 'Ø§Ø¨Ù† Ø¹Ø¨Ø§Ø³', 'Ø¹Ø¨Ø¯ Ø§Ù„Ù„Û Ø¨Ù† Ø¹Ø¨Ø§Ø³'
+      'ibn abbas', 'abdullah ibn abbas', 'abdullah bin abbas', 'ابن عباس', 'عبد اللہ بن عباس'
     ],
   },
   {
@@ -165,7 +165,7 @@ export const HISTORICAL_ENTITIES: EntityMatch[] = [
     passageType: 'sermon',
     passageNumbers: [13, 80, 156],
     canonicalTerms: [
-      'aisha', 'ayesha', 'a\'ishah', 'mother of believers aisha', 'Ø¹Ø§Ø¦Ø´Û'
+      'aisha', 'ayesha', 'a\'ishah', 'mother of believers aisha', 'عائشہ'
     ],
   },
   {
@@ -173,7 +173,7 @@ export const HISTORICAL_ENTITIES: EntityMatch[] = [
     passageType: 'sermon',
     passageNumbers: [84, 39],
     canonicalTerms: [
-      'amr ibn al-aas', 'amr ibn al-as', 'amr bin aas', 'Ø¹Ù…Ø±Ùˆ Ø¨Ù† Ø§Ù„Ø¹Ø§Øµ'
+      'amr ibn al-aas', 'amr ibn al-as', 'amr bin aas', 'عمرو بن العاص'
     ],
   },
   {
@@ -182,7 +182,7 @@ export const HISTORICAL_ENTITIES: EntityMatch[] = [
     passageNumbers: [3, 30, 164, 240],
     canonicalTerms: [
       'uthman', 'uthman ibn affan', 'killing of uthman', 'murder of uthman', 'third caliph',
-      'Ø¹Ø«Ù…Ø§Ù†', 'Ø¹Ø«Ù…Ø§Ù† Ø¨Ù† Ø¹ÙØ§Ù†', 'Ù‚ØªÙ„ Ø¹Ø«Ù…Ø§Ù†'
+      'عثمان', 'عثمان بن عفان', 'قتل عثمان'
     ],
   },
   {
@@ -190,7 +190,7 @@ export const HISTORICAL_ENTITIES: EntityMatch[] = [
     passageType: 'sermon',
     passageNumbers: [160, 181, 192],
     canonicalTerms: [
-      'prophet musa', 'prophet moses', 'musa', 'moses', 'pharaoh', 'firawn', 'Ù…ÙˆØ³ÛŒÙ°', 'ÙØ±Ø¹ÙˆÙ†'
+      'prophet musa', 'prophet moses', 'musa', 'moses', 'pharaoh', 'firawn', 'موسیٰ', 'فرعون'
     ],
   },
   {
@@ -198,7 +198,7 @@ export const HISTORICAL_ENTITIES: EntityMatch[] = [
     passageType: 'sermon',
     passageNumbers: [160],
     canonicalTerms: [
-      'prophet isa', 'prophet jesus', 'isa ibn maryam', 'jesus', 'christ', 'Ø¹ÛŒØ³ÛŒÙ°', 'Ø¹ÛŒØ³ÛŒÙ° Ø¨Ù† Ù…Ø±ÛŒÙ…'
+      'prophet isa', 'prophet jesus', 'isa ibn maryam', 'jesus', 'christ', 'عیسیٰ', 'عیسیٰ بن مریم'
     ],
   },
   {
@@ -206,7 +206,7 @@ export const HISTORICAL_ENTITIES: EntityMatch[] = [
     passageType: 'sermon',
     passageNumbers: [1, 91, 192],
     canonicalTerms: [
-      'prophet adam', 'adam', 'creation of adam', 'Ø­Ø¶Ø±Øª Ø¢Ø¯Ù…', 'Ø¢Ø¯Ù…'
+      'prophet adam', 'adam', 'creation of adam', 'حضرت آدم', 'آدم'
     ],
   },
   {
@@ -214,7 +214,7 @@ export const HISTORICAL_ENTITIES: EntityMatch[] = [
     passageType: 'sermon',
     passageNumbers: [182],
     canonicalTerms: [
-      'prophet sulayman', 'prophet solomon', 'solomon', 'sulaiman', 'Ø³Ù„ÛŒÙ…Ø§Ù†', 'Ø­Ø¶Ø±Øª Ø³Ù„ÛŒÙ…Ø§Ù†'
+      'prophet sulayman', 'prophet solomon', 'solomon', 'sulaiman', 'سلیمان', 'حضرت سلیمان'
     ],
   },
   {
@@ -222,7 +222,7 @@ export const HISTORICAL_ENTITIES: EntityMatch[] = [
     passageType: 'sermon',
     passageNumbers: [179],
     canonicalTerms: [
-      'dhi\'lib', 'dhi\'lib al-yamani', 'did you see your lord', 'Ø°Ø¹Ù„Ø¨ Ø§Ù„ÛŒÙ…Ø§Ù†ÛŒ', 'Ø°Ø¹Ù„Ø¨'
+      'dhi\'lib', 'dhi\'lib al-yamani', 'did you see your lord', 'ذعلب الیمانی', 'ذعلب'
     ],
   },
   {
@@ -231,7 +231,7 @@ export const HISTORICAL_ENTITIES: EntityMatch[] = [
     passageNumbers: [130],
     canonicalTerms: [
       'abu dharr', 'abu dhar', 'abu zarr', 'al-ghifari', 'rabadhah', 'exile of abu dharr',
-      'Ø§Ø¨ÙˆØ°Ø±', 'Ø§Ø¨ÙˆØ°Ø± ØºÙØ§Ø±ÛŒ', 'Ø±Ø¨Ø°Û'
+      'ابوذر', 'ابوذر غفاری', 'ربذہ'
     ],
   },
   {
@@ -240,7 +240,7 @@ export const HISTORICAL_ENTITIES: EntityMatch[] = [
     passageNumbers: [68],
     canonicalTerms: [
       'salman al-farsi', 'salman farsi', 'salman', 'snake', 'letter to salman',
-      'Ø³Ù„Ù…Ø§Ù† ÙØ§Ø±Ø³ÛŒ', 'Ø³Ù„Ù…Ø§Ù†'
+      'سلمان فارسی', 'سلمان'
     ],
   },
   {
@@ -249,7 +249,7 @@ export const HISTORICAL_ENTITIES: EntityMatch[] = [
     passageNumbers: [182, 92],
     canonicalTerms: [
       'ammar', 'ammar ibn yasir', 'ammar bin yasir', 'ayna ammar', 'where is ammar',
-      'Ø¹Ù…Ø§Ø±', 'Ø¹Ù…Ø§Ø± Ø¨Ù† ÛŒØ§Ø³Ø±', 'Ø§ÛŒÙ† Ø¹Ù…Ø§Ø±'
+      'عمار', 'عمار بن یاسر', 'این عمار'
     ],
   },
   {
@@ -258,7 +258,7 @@ export const HISTORICAL_ENTITIES: EntityMatch[] = [
     passageNumbers: [224, 36],
     canonicalTerms: [
       'aqil', 'aqeel', 'aqil ibn abi talib', 'red-hot iron', 'bayt al-mal',
-      'Ø¹Ù‚ÛŒÙ„', 'Ø¹Ù‚ÛŒÙ„ Ø¨Ù† Ø§Ø¨ÛŒ Ø·Ø§Ù„Ø¨', 'Ù„ÙˆÛØ§'
+      'عقیل', 'عقیل بن ابی طالب', 'لوہا'
     ],
   },
   {
@@ -270,7 +270,7 @@ export const HISTORICAL_ENTITIES: EntityMatch[] = [
       'wasiyat to imam hassan', 'wasiyat to son', 'wasiiyat to son', 'advice to son',
       'advice to his son', 'advice to hasan', 'testament to hasan', 'moral testament to hasan',
       'letter to son', 'al-hadirayn', 'hadirayn', 'letter 31', 'letter #31',
-      'Ø§Ù…Ø§Ù… Ø­Ø³Ù† Ú©Ùˆ ÙˆØµÛŒØª', 'ÙØ±Ø²Ù†Ø¯ Ú©Ùˆ ÙˆØµÛŒØª', 'ÙˆØµÛŒØª Ù†Ø§Ù…Û', 'ÙˆØµÛŒØª Ù†Ø§Ù…Û Ø§Ù…Ø§Ù… Ø­Ø³Ù†'
+      'امام حسن کو وصیت', 'فرزند کو وصیت', 'وصیت نامہ', 'وصیت نامہ امام حسن'
     ],
   },
   {
@@ -281,7 +281,7 @@ export const HISTORICAL_ENTITIES: EntityMatch[] = [
       'struck by ibn muljam', 'ibn muljam', 'deathbed', 'final will', 'dying will',
       'dying testament', 'testament to hasan and husayn', 'testament to his sons',
       'will to hasan and husayn', 'testament after being struck', 'letter 47', 'letter #47',
-      'Ø§Ø¨Ù† Ù…Ù„Ø¬Ù…', 'Ø¶Ø±Ø¨Øª Ú©Û’ Ø¨Ø¹Ø¯ ÙˆØµÛŒØª', 'Ø¢Ø®Ø±ÛŒ ÙˆØµÛŒØª', 'Ø­Ø³Ù† Ø§ÙˆØ± Ø­Ø³ÛŒÙ† Ú©Ùˆ ÙˆØµÛŒØª'
+      'ابن ملجم', 'ضربت کے بعد وصیت', 'آخری وصیت', 'حسن اور حسین کو وصیت'
     ],
   },
   {
@@ -292,7 +292,7 @@ export const HISTORICAL_ENTITIES: EntityMatch[] = [
       'uthman ibn hunayf', 'uthman bin hunayf', 'uthman bin hunaif', 'ibn hunayf',
       'banquet in basra', 'wealthy banquet', 'feast of the wealthy', 'two loaves of bread',
       'two loaves', 'simple food and garments', 'food of the servants', 'letter 45', 'letter #45',
-      'Ø¹Ø«Ù…Ø§Ù† Ø¨Ù† Ø­Ù†ÛŒÙ', 'ÙˆØ§Ù„ÛŒ Ø¨ØµØ±Û', 'Ø¯Ø¹ÙˆØª Ø¨ØµØ±Û', 'Ø§Ù…ÛŒØ±ÙˆÚº Ú©ÛŒ Ø¯Ø¹ÙˆØª', 'Ø¯Ùˆ Ø±ÙˆÙ¹ÛŒØ§Úº', 'Ø¯Ø³ØªØ±Ø®ÙˆØ§Ù†'
+      'عثمان بن حنیف', 'والی بصرہ', 'دعوت بصرہ', 'امیروں کی دعوت', 'دو روٹیاں', 'دسترخوان'
     ],
   },
   {
@@ -302,7 +302,7 @@ export const HISTORICAL_ENTITIES: EntityMatch[] = [
     canonicalTerms: [
       'shurayh', 'qadi shurayh', 'judge shurayh', 'house for 80 dinars', '80 dinars',
       'eighty dinars', 'purchased a house for 80 dinars', 'letter 3', 'letter #3',
-      'Ø´Ø±ÛŒØ­', 'Ù‚Ø§Ø¶ÛŒ Ø´Ø±ÛŒØ­', 'Ø§Ø³ÛŒ Ø¯ÛŒÙ†Ø§Ø±', 'Û¸Û° Ø¯ÛŒÙ†Ø§Ø±', 'Ù…Ú©Ø§Ù† Ø®Ø±ÛŒØ¯Ø§'
+      'شریح', 'قاضی شریح', 'اسی دینار', '۸۰ دینار', 'مکان خریدا'
     ],
   },
   {
@@ -312,7 +312,7 @@ export const HISTORICAL_ENTITIES: EntityMatch[] = [
     canonicalTerms: [
       'chiefs of army', 'army commanders', 'generals of army', 'commanders of army',
       'border guards', 'circular to the chiefs', 'chiefs of his army', 'letter 50', 'letter #50',
-      'Ù„Ø´Ú©Ø± Ú©Û’ Ø³Ø±Ø¯Ø§Ø±ÙˆÚº', 'Ø³Ø§Ù„Ø§Ø± Ù„Ø´Ú©Ø±', 'Ú©Ù…Ø§Ù†ÚˆØ±ÙˆÚº', 'Ø§Ù…Ø±Ø§Ø¦Ù‡ Ø¹Ù„Ù‰ Ø§Ù„Ø¬ÙŠÙˆØ´', 'Ø§ØµØ­Ø§Ø¨ Ø§Ù„Ù…Ø³Ø§Ù„Ø­'
+      'لشکر کے سرداروں', 'سالار لشکر', 'کمانڈروں', 'امرائه على الجيوش', 'اصحاب المسالح'
     ],
   },
   {
@@ -322,7 +322,7 @@ export const HISTORICAL_ENTITIES: EntityMatch[] = [
     canonicalTerms: [
       'malik ashtar', 'malik al-ashtar', 'malik-e-ashtar', 'malik al ashtar',
       'charter of governance', 'covenant of governance', 'governor of egypt',
-      'letter 53', 'letter #53', 'Ù…Ø§Ù„Ú© Ø§Ø´ØªØ±', 'Ù…Ø§Ù„Ú© Ø§Ù„Ø§Ø´ØªØ±', 'Ù…ØµØ±', 'ÙˆØ§Ù„ÛŒ Ù…ØµØ±', 'Ø¹ÛØ¯ Ù†Ø§Ù…Û Ù…Ø§Ù„Ú© Ø§Ø´ØªØ±'
+      'letter 53', 'letter #53', 'مالک اشتر', 'مالک الاشتر', 'مصر', 'والی مصر', 'عہد نامہ مالک اشتر'
     ],
   },
   {
@@ -331,7 +331,7 @@ export const HISTORICAL_ENTITIES: EntityMatch[] = [
     passageNumbers: [8],
     canonicalTerms: [
       'jarir', 'jarir ibn abdullah', 'jarir al-bajali', 'bajali', 'envoy to muawiyah',
-      'letter 8', 'letter #8', 'Ø¬Ø±ÙŠØ±', 'Ø¬Ø±ÙŠØ± Ø¨Ù† Ø¹Ø¨Ø¯ Ø§Ù„Ù„Ù‡'
+      'letter 8', 'letter #8', 'جرير', 'جرير بن عبد الله'
     ],
   },
   {
@@ -341,7 +341,7 @@ export const HISTORICAL_ENTITIES: EntityMatch[] = [
     canonicalTerms: [
       'jihad is one of the doors of paradise', 'jihad is a door of paradise',
       'doors of paradise', 'protective armour of allah', 'sermon on jihad',
-      'sermon 27', 'sermon #27', 'Ø¨Ø§Ø¨ Ù…Ù† Ø§Ø¨ÙˆØ§Ø¨ Ø§Ù„Ø¬Ù†Ø©', 'Ø¬ÛØ§Ø¯ Ø¬Ù†Øª Ú©Û’ Ø¯Ø±ÙˆØ§Ø²ÙˆÚº', 'Ø¬ÛØ§Ø¯ Ú©Ø§ Ø®Ø·Ø¨Û'
+      'sermon 27', 'sermon #27', 'باب من ابواب الجنة', 'جہاد جنت کے دروازوں', 'جہاد کا خطبہ'
     ],
   },
   {
@@ -351,7 +351,7 @@ export const HISTORICAL_ENTITIES: EntityMatch[] = [
     canonicalTerms: [
       'creation of the ant', 'creation of ant', 'tiny limbs', 'gathers food',
       'creation of locust', 'creation of peacock', 'sermon 185', 'sermon #185',
-      'Ø®Ù„Ù‚ Ø§Ù„Ù†Ù…Ù„Ø©', 'Ø§Ù„Ù†Ù…Ù„Ø©', 'Ú†ÛŒÙˆÙ†Ù¹ÛŒ Ú©ÛŒ Ø®Ù„Ù‚Øª', 'Ú†ÛŒÙˆÙ†Ù¹ÛŒ Ú©Û’ Ù¾Ø§Ø¤Úº', 'Ú†Ú¾ÙˆÙ¹Û’ Ø¬Ø§Ù†ÙˆØ±'
+      'خلق النملة', 'النملة', 'چیونٹی کی خلقت', 'چیونٹی کے پاؤں', 'چھوٹے جانور'
     ],
   },
   {
@@ -361,7 +361,7 @@ export const HISTORICAL_ENTITIES: EntityMatch[] = [
     canonicalTerms: [
       'husk of barley', 'seed of barley', 'disobey allah regarding an ant',
       'bit of honey', 'refusal of bribery', 'seven heavens', 'sermon 224', 'sermon #224',
-      'Ø³Ø¨Ø¹ Ø³Ù…ÙˆØ§Øª', 'Ø¬Ù„Ø¨ Ø´Ø¹ÙŠØ±Ø©', 'Ø­Ù„ÙˆÙ‰', 'Ø¹Ù‚ÛŒÙ„', 'Ú†Ú¾Ù„Ú©Ø§'
+      'سبع سموات', 'جلب شعيرة', 'حلوى', 'عقیل', 'چھلکا'
     ],
   },
   {
@@ -372,7 +372,7 @@ export const HISTORICAL_ENTITIES: EntityMatch[] = [
       'hopes for the afterlife without work', 'hopes for the next life without work',
       'hopes for afterlife without work', 'delays repentance by lengthening hopes',
       'delays repentance', 'speaks like the ascetics', 'saying 150', 'saying #150',
-      'Ù„Ø§ ØªÙƒÙ† Ù…Ù…Ù† ÙŠØ±Ø¬Ùˆ Ø§Ù„Ø¢Ø®Ø±Ø© Ø¨ØºÙŠØ± Ø¹Ù…Ù„', 'Ø¹Ù…Ù„ Ú©Û’ Ø¨ØºÛŒØ± Ø¢Ø®Ø±Øª Ú©ÛŒ Ø§Ù…ÛŒØ¯', 'Ø·ÙˆÙ„Ø§Ù†ÛŒ Ø§Ù…ÛŒØ¯ÙˆÚº'
+      'لا تكن ممن يرجو الآخرة بغير عمل', 'عمل کے بغیر آخرت کی امید', 'طولانی امیدوں'
     ],
   },
   {
@@ -382,8 +382,8 @@ export const HISTORICAL_ENTITIES: EntityMatch[] = [
     canonicalTerms: [
       'brother in allah', 'brother in faith', 'elevated in my eyes',
       'world was small in his eyes', 'world was humble in his eyes', 'past companion',
-      'saying 289', 'saying #289', 'ÙƒØ§Ù† Ù„ÙŠ ÙÙŠÙ…Ø§ Ù…Ø¶Ù‰ Ø£Ø® ÙÙŠ Ø§Ù„Ù„Ù‡', 'Ú©Ø§Ù† Ù„ÛŒ ÙÛŒÙ…Ø§ Ù…Ø¶ÛŒ Ø§Ø® ÙÛŒ Ø§Ù„Ù„Û',
-      'Ù…ÛŒØ±Ø§ Ø§ÛŒÚ© Ø¨Ú¾Ø§Ø¦ÛŒ ØªÚ¾Ø§', 'Ø¯Ù†ÛŒØ§ Ø§Ø³ Ú©ÛŒ Ù†Ú¯Ø§ÛÙˆÚº Ù…ÛŒÚº Ø­Ù‚ÛŒØ± ØªÚ¾ÛŒ'
+      'saying 289', 'saying #289', 'كان لي فيما مضى أخ في الله', 'کان لی فیما مضی اخ فی اللہ',
+      'میرا ایک بھائی تھا', 'دنیا اس کی نگاہوں میں حقیر تھی'
     ],
   },
   {
@@ -393,7 +393,7 @@ export const HISTORICAL_ENTITIES: EntityMatch[] = [
     canonicalTerms: [
       'shaqshaqiyya', 'shaqshaqia', 'shaqshaqiya', 'shiqshiqiyya', 'shiqshiqiyyah',
       'caliphate', 'first caliph', 'abu bakr', 'ibn abi quhafah',
-      'most famous sermon', 'famous sermon', 'sermon 3', 'sermon #3', 'Ø´Ù‚Ø´Ù‚ÛŒÛ', 'Ø®Ø·Ø¨Û Ø´Ù‚Ø´Ù‚ÛŒÛ'
+      'most famous sermon', 'famous sermon', 'sermon 3', 'sermon #3', 'شقشقیہ', 'خطبہ شقشقیہ'
     ],
   },
   {
@@ -402,7 +402,7 @@ export const HISTORICAL_ENTITIES: EntityMatch[] = [
     passageNumbers: [193],
     canonicalTerms: [
       'muttaqeen', 'muttaqin', 'pious', 'qualities of pious', 'hammam',
-      'sermon 193', 'sermon #193', 'Ù…ØªÙ‚ÛŒÙ†', 'ÛÙ…Ø§Ù…', 'Ø®Ø·Ø¨Û Ù…ØªÙ‚ÛŒÙ†', 'Ù¾Ø±ÛÛŒØ²Ú¯Ø§Ø±'
+      'sermon 193', 'sermon #193', 'متقین', 'ہمام', 'خطبہ متقین', 'پرہیزگار'
     ],
   },
   {
@@ -411,7 +411,7 @@ export const HISTORICAL_ENTITIES: EntityMatch[] = [
     passageNumbers: [147],
     canonicalTerms: [
       'saying 147', 'knowledge vs wealth', 'three types of people', 'bearers of knowledge',
-      'Ù‚Ù„ÙˆØ¨ Ø§ÙˆØ¹ÛŒÛ', 'Ø­Ú©Ù…Øª 147'
+      'قلوب اوعیہ', 'حکمت 147'
     ],
   },
   {
@@ -420,7 +420,7 @@ export const HISTORICAL_ENTITIES: EntityMatch[] = [
     passageNumbers: [81],
     canonicalTerms: [
       'saying 81', 'worth of a person', 'value of every person', 'value of human',
-      'Ù‚ÙŠÙ…Ûƒ ÙƒÙ„ Ø§Ù…Ø±Ø¦', 'Ù‚ÛŒÙ…Ûƒ Ú©Ù„ Ø§Ù…Ø±Ø¦', 'Ù‚Ø¯Ø± Ùˆ Ù‚ÛŒÙ…Øª', 'Ø­Ú©Ù…Øª 81'
+      'قيمۃ كل امرئ', 'قیمۃ کل امرئ', 'قدر و قیمت', 'حکمت 81'
     ],
   },
   {
@@ -429,7 +429,7 @@ export const HISTORICAL_ENTITIES: EntityMatch[] = [
     passageNumbers: [192],
     canonicalTerms: [
       'qasiah', 'qasi\'ah', 'disparagement', 'pride', 'iblis', 'satan',
-      'Ù‚Ø§ØµØ¹Û', 'Ø®Ø·Ø¨Û Ù‚Ø§ØµØ¹Û', 'ØªÚ©Ø¨Ø±', 'Ø§Ø¨Ù„ÛŒØ³'
+      'قاصعہ', 'خطبہ قاصعہ', 'تکبر', 'ابلیس'
     ],
   },
   {
@@ -438,7 +438,7 @@ export const HISTORICAL_ENTITIES: EntityMatch[] = [
     passageNumbers: [91],
     canonicalTerms: [
       'ashbah', 'skeletons', 'ghosts', 'creation of angels',
-      'Ø§Ø´Ø¨Ø§Ø­', 'Ø®Ø·Ø¨Û Ø§Ø´Ø¨Ø§Ø­', 'ÙØ±Ø´ØªÛ’'
+      'اشباح', 'خطبہ اشباح', 'فرشتے'
     ],
   },
   {
@@ -449,8 +449,8 @@ export const HISTORICAL_ENTITIES: EntityMatch[] = [
       'muawiya', 'muawiyah', 'moawiya', 'ameer e sham', 'ameer-e-sham', 'ameer sham',
       'ammere sham', 'amir e sham', 'amir sham', 'governor of syria',
       'amir of shaam', 'ruler of syria', 'muawiya ibn abi sufyan', 'muawiyah ibn abi sufyan',
-      'Ù…Ø¹Ø§ÙˆÛŒÛ', 'Ù…Ø¹Ø§ÙˆÙŠØ©', 'Ø§Ù…ÛŒØ± Ø´Ø§Ù…', 'Ø§Ù…ÛŒØ±Ù Ø´Ø§Ù…', 'Ø´Ø§Ù… Ú©Û’ ÙˆØ§Ù„ÛŒ', 'Ø§ÛÙ„ Ø´Ø§Ù…',
-      'Ù…Ø¹Ø§ÙˆÛŒÛ Ø¨Ù† Ø§Ø¨ÛŒ Ø³ÙÛŒØ§Ù†'
+      'معاویہ', 'معاوية', 'امیر شام', 'امیرِ شام', 'شام کے والی', 'اہل شام',
+      'معاویہ بن ابی سفیان'
     ],
   },
   {
@@ -459,7 +459,7 @@ export const HISTORICAL_ENTITIES: EntityMatch[] = [
     passageNumbers: [1],
     canonicalTerms: [
       'kumayl', 'kumail', 'dua kumayl', 'dua kumail',
-      'Ú©Ù…ÛŒÙ„', 'Ú©Ù…ÛŒÙ„ Ø¨Ù† Ø²ÛŒØ§Ø¯', 'Ø¯Ø¹Ø§Ø¦Û’ Ú©Ù…ÛŒÙ„', 'Ø¯Ø¹Ø§Ø¡ Ú©Ù…ÛŒÙ„'
+      'کمیل', 'کمیل بن زیاد', 'دعائے کمیل', 'دعاء کمیل'
     ],
   },
   {
@@ -468,7 +468,7 @@ export const HISTORICAL_ENTITIES: EntityMatch[] = [
     passageNumbers: [2],
     canonicalTerms: [
       'sabah', 'dua sabah', 'morning prayer', 'morning supplication',
-      'Ø¯Ø¹Ø§Ø¦Û’ ØµØ¨Ø§Ø­', 'Ø¯Ø¹Ø§Ø¡ Ø§Ù„ØµØ¨Ø§Ø­', 'ØµØ¨Ø­ Ú©ÛŒ Ø¯Ø¹Ø§'
+      'دعائے صباح', 'دعاء الصباح', 'صبح کی دعا'
     ],
   },
   {
@@ -477,7 +477,7 @@ export const HISTORICAL_ENTITIES: EntityMatch[] = [
     passageNumbers: [3],
     canonicalTerms: [
       'munajat', 'munajat kufa', 'masjid kufa', 'kufa prayer',
-      'Ù…Ù†Ø§Ø¬Ø§Øª', 'Ù…Ù†Ø§Ø¬Ø§Øª Ù…Ø³Ø¬Ø¯ Ú©ÙˆÙÛ', 'Ù…Ø³Ø¬Ø¯ Ú©ÙˆÙÛ'
+      'مناجات', 'مناجات مسجد کوفہ', 'مسجد کوفہ'
     ],
   },
   {
@@ -486,7 +486,7 @@ export const HISTORICAL_ENTITIES: EntityMatch[] = [
     passageNumbers: [115, 143],
     canonicalTerms: [
       'istisqa', 'dua istisqa', 'prayer for rain', 'drought',
-      'Ø¨Ø§Ø±Ø´ Ú©ÛŒ Ø¯Ø¹Ø§', 'Ø§Ø³ØªØ³Ù‚Ø§Ø¡', 'Ù‚Ø­Ø·', 'Ø·Ù„Ø¨ Ø¨Ø§Ø±Ø§Ù†'
+      'بارش کی دعا', 'استسقاء', 'قحط', 'طلب باران'
     ],
   },
   {
@@ -494,7 +494,7 @@ export const HISTORICAL_ENTITIES: EntityMatch[] = [
     passageType: 'letter',
     passageNumbers: [20, 21, 44],
     canonicalTerms: [
-      'ziyad', 'ziyad ibn abihi', 'Ø²ÛŒØ§Ø¯ Ø¨Ù† Ø§Ø¨ÛŒÛ'
+      'ziyad', 'ziyad ibn abihi', 'زیاد بن ابیہ'
     ],
   },
   {
@@ -511,7 +511,7 @@ export const HISTORICAL_ENTITIES: EntityMatch[] = [
     canonicalTerms: [
       'jamal', 'camel', 'battle of camel', 'battle of the camel', 'jang e jamal', 'jange jamal',
       'talha', 'zubayr', 'aisha', 'basrah',
-      'Ø¬Ù…Ù„', 'Ø¬Ù†Ú¯ Ø¬Ù…Ù„', 'Ø·Ù„Ø­Û', 'Ø²Ø¨ÛŒØ±', 'Ø¹Ø§Ø¦Ø´Û', 'Ø¨ØµØ±Û'
+      'جمل', 'جنگ جمل', 'طلحہ', 'زبیر', 'عائشہ', 'بصرہ'
     ],
   },
   {
@@ -520,7 +520,7 @@ export const HISTORICAL_ENTITIES: EntityMatch[] = [
     passageNumbers: [35, 51, 56, 122, 124, 125],
     canonicalTerms: [
       'siffin', 'arbitration', 'tahkeem', 'quran on spears',
-      'ØµÙÛŒÙ†', 'ØªØ­Ú©ÛŒÙ…', 'Ù†ÛŒØ²ÙˆÚº Ù¾Ø± Ù‚Ø±Ø¢Ù†'
+      'صفین', 'تحکیم', 'نیزوں پر قرآن'
     ],
   },
   {
@@ -529,20 +529,20 @@ export const HISTORICAL_ENTITIES: EntityMatch[] = [
     passageNumbers: [36, 40, 58, 59, 60, 92, 122],
     canonicalTerms: [
       'khawarij', 'kharijites', 'nahrawan', 'no judgment but god',
-      'Ø®ÙˆØ§Ø±Ø¬', 'Ù†ÛØ±ÙˆØ§Ù†', 'Ù„Ø§ Ø­Ú©Ù… Ø§Ù„Ø§ Ù„Ù„Û'
+      'خوارج', 'نہروان', 'لا حکم الا للہ'
     ],
   },
   {
-    entityName: 'Bukhl / Miserliness / Stinginess â€” Imam Ali\'s condemnation of misers',
+    entityName: 'Bukhl / Miserliness / Stinginess (Condemnation of Misers)',
     passageType: 'saying',
     passageNumbers: [378, 126, 3, 33, 2],
     candidatePassages: [
-      { type: 'sermon' as PassageType, number: 117 },
-      { type: 'saying' as PassageType, number: 378 },
-      { type: 'saying' as PassageType, number: 126 },
-      { type: 'saying' as PassageType, number: 3 },
-      { type: 'saying' as PassageType, number: 33 },
-      { type: 'saying' as PassageType, number: 2 },
+      { type: 'sermon', number: 117 },
+      { type: 'saying', number: 378 },
+      { type: 'saying', number: 126 },
+      { type: 'saying', number: 3 },
+      { type: 'saying', number: 33 },
+      { type: 'saying', number: 2 },
     ],
     canonicalTerms: [
       'miser', 'miserly', 'miserliness', 'stingy', 'stinginess', 'niggardly', 'niggardliness',
@@ -550,55 +550,123 @@ export const HISTORICAL_ENTITIES: EntityMatch[] = [
       'bukheel', 'bakheel', 'bukhil', 'bakhil', 'bukhl', 'kanjoos', 'kanjosi',
       'bukheel insan', 'bakheel insan', 'bukheel shakhs',
       'about bukheel', 'about bukhl', 'about miser', 'about miserliness', 'about stingy',
-      'Ø¨Ø®Ù„', 'Ø¨Ø®ÛŒÙ„', 'Ø¨Ø®ÛŒÙ„ÛŒ', 'Ú©Ù†Ø¬ÙˆØ³', 'Ú©Ù†Ø¬ÙˆØ³ÛŒ', 'Ø¨Ø®ÛŒÙ„ Ø´Ø®Øµ', 'Ø¨Ø®ÛŒÙ„ Ø§Ù†Ø³Ø§Ù†',
-      'Ø¨Ø®ÛŒÙ„ÙˆÚº Ú©ÛŒ Ù…Ø°Ù…Øª', 'Ù…Ø§Ù„ Ù…ÛŒÚº Ø¨Ø®Ù„', 'Ù†ÙØ³ Ù…ÛŒÚº Ø¨Ø®Ù„',
+      'بخل', 'بخیل', 'بخیلی', 'کنجوس', 'کنجوسی', 'بخیل شخص', 'بخیل انسان',
+      'بخیلوں کی مذمت', 'مال میں بخل', 'نفس میں بخل'
     ],
   },
   {
-    entityName: 'Kibr / Arrogance / Pride â€” Imam Ali\'s condemnation of arrogance',
+    entityName: 'Sabr / Patience, Endurance, and Forbearance',
     passageType: 'saying',
-    passageNumbers: [46, 160, 349, 379],
+    passageNumbers: [55, 31, 144, 153, 189, 460],
     candidatePassages: [
-      { type: 'saying' as PassageType, number: 46 },
-      { type: 'saying' as PassageType, number: 160 },
-      { type: 'saying' as PassageType, number: 349 },
-      { type: 'sermon' as PassageType, number: 192 },
+      { type: 'saying', number: 55 },
+      { type: 'saying', number: 31 },
+      { type: 'saying', number: 144 },
+      { type: 'saying', number: 153 },
+      { type: 'saying', number: 189 },
+      { type: 'saying', number: 460 },
+    ],
+    canonicalTerms: [
+      'patience', 'patient', 'sabr', 'forbearance', 'endurance', 'perseverance',
+      'patience and sabr', 'sabr and patience', 'on patience', 'about patience', 'about sabr',
+      'two kinds of patience', 'صبر', 'صبر و تحمل', 'صابر'
+    ],
+  },
+  {
+    entityName: 'Zulm / Oppression, Tyranny, and Injustice',
+    passageType: 'saying',
+    passageNumbers: [241, 341, 186, 221],
+    candidatePassages: [
+      { type: 'sermon', number: 224 },
+      { type: 'saying', number: 241 },
+      { type: 'saying', number: 341 },
+      { type: 'saying', number: 186 },
+      { type: 'saying', number: 221 },
+      { type: 'letter', number: 53 },
+    ],
+    canonicalTerms: [
+      'zulm', 'zalim', 'mazloom', 'oppression', 'oppressor', 'oppressed', 'tyranny', 'tyrant',
+      'injustice', 'about zulm', 'about oppression', 'high-handedness',
+      'ظلم', 'ظالم', 'مظلوم', 'زیادتی', 'جور و ستم'
+    ],
+  },
+  {
+    entityName: 'Hasad / Envy and Jealousy',
+    passageType: 'saying',
+    passageNumbers: [256, 225, 218, 347],
+    candidatePassages: [
+      { type: 'saying', number: 256 },
+      { type: 'saying', number: 225 },
+      { type: 'saying', number: 218 },
+      { type: 'saying', number: 347 },
+    ],
+    canonicalTerms: [
+      'envy', 'envious', 'jealousy', 'jealous', 'hasad', 'hasid',
+      'about hasad', 'about envy', 'about jealousy', 'حسد', 'حاسد', 'رشک'
+    ],
+  },
+  {
+    entityName: 'Kibr / Arrogance, Pride, and Vanity',
+    passageType: 'sermon',
+    passageNumbers: [192],
+    candidatePassages: [
+      { type: 'sermon', number: 192 },
+      { type: 'saying', number: 46 },
+      { type: 'saying', number: 38 },
+      { type: 'saying', number: 113 },
+      { type: 'saying', number: 167 },
+      { type: 'saying', number: 212 },
     ],
     canonicalTerms: [
       'arrogance', 'arrogant', 'pride', 'proud', 'haughtiness', 'haughty', 'vanity', 'vain',
-      'kibr', 'takabbur', 'mutakabbir', 'kibra',
-      'ØªÚ©Ø¨Ø±', 'Ù…ØªÚ©Ø¨Ø±', 'ØºØ±ÙˆØ±', 'Ú¯Ú¾Ù…Ù†Úˆ',
+      'kibr', 'takabbur', 'mutakabbir', 'ghuroor', 'تکبر', 'متکبر', 'غرور', 'گھمنڈ', 'عجب'
     ],
   },
   {
-    entityName: 'Hasad / Envy / Jealousy â€” Imam Ali\'s guidance on envy',
+    entityName: 'Tawadu / Humility and Modesty',
     passageType: 'saying',
-    passageNumbers: [219, 256],
+    passageNumbers: [123, 224, 406, 113],
     candidatePassages: [
-      { type: 'saying' as PassageType, number: 219 },
-      { type: 'saying' as PassageType, number: 256 },
-    ],
-    canonicalTerms: [
-      'envy', 'envious', 'jealousy', 'jealous',
-      'hasad', 'jealousy of others',
-      'Ø­Ø³Ø¯', 'Ø­Ø§Ø³Ø¯', 'Ø±Ø´Ú©',
-    ],
-  },
-  {
-    entityName: 'Tawadu / Humility â€” Imam Ali on humbleness',
-    passageType: 'saying',
-    passageNumbers: [113, 207],
-    candidatePassages: [
-      { type: 'saying' as PassageType, number: 113 },
-      { type: 'saying' as PassageType, number: 207 },
+      { type: 'saying', number: 123 },
+      { type: 'saying', number: 224 },
+      { type: 'saying', number: 406 },
+      { type: 'saying', number: 113 },
     ],
     canonicalTerms: [
       'humility', 'humble', 'humbleness', 'modesty', 'modest',
-      'tawadu', 'tawadhu', 'khaksar', 'khaksari',
-      'ØªÙˆØ§Ø¶Ø¹', 'Ø¹Ø§Ø¬Ø²ÛŒ', 'Ø®Ø§Ú©Ø³Ø§Ø±ÛŒ',
+      'tawadu', 'tawadhu', 'khaksar', 'khaksari', 'تواضع', 'عاجزی', 'خاکساری'
+    ],
+  },
+  {
+    entityName: 'Taqwa / Piety and God-Consciousness',
+    passageType: 'sermon',
+    passageNumbers: [193, 114],
+    candidatePassages: [
+      { type: 'sermon', number: 193 },
+      { type: 'sermon', number: 114 },
+      { type: 'saying', number: 113 },
+      { type: 'saying', number: 371 },
+    ],
+    canonicalTerms: [
+      'taqwa', 'piety', 'pious', 'god-fearing', 'god fearing', 'righteousness',
+      'parhezgari', 'parhezgar', 'تقوی', 'تقویٰ', 'پرہیزگار', 'پرہیزگاری'
     ],
   },
 ];
+
+function escapeRegExp(str: string): string {
+  return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+function matchesCanonicalTerm(queryLower: string, termLower: string): boolean {
+  if (!termLower) return false;
+  // Pure ASCII terms match on word/non-alnum boundaries so substrings like "adam" in "adamant" or "salman" in "musalman" do not misfire
+  if (/^[\x00-\x7F]+$/.test(termLower)) {
+    const rx = new RegExp(`(?:^|[^a-z0-9])${escapeRegExp(termLower)}(?=$|[^a-z0-9])`, 'i');
+    return rx.test(queryLower);
+  }
+  return queryLower.includes(termLower);
+}
 
 export class HybridSearchEngine {
   private static allPassages: any[] = canonicalPassagesJson as any[];
@@ -611,10 +679,10 @@ export class HybridSearchEngine {
     if (!text) return '';
     return text
       .replace(/[\u064B-\u065F\u0670\u0640]/g, '') // remove harakat / tashkeel & tatweel
-      .replace(/[Ø¥Ø£Ø¢Ø§]/g, 'Ø§')
-      .replace(/[ÙŠÙ‰]/g, 'ÙŠ')
-      .replace(/[Ø©Ù‡]/g, 'Ù‡')
-      .replace(/[\u060C\u061B\u061F\u06D4.,\/#!$%\^&\*;:{}=\-_`~()Â«Â»ØŸ?!\n\r\[\]]/g, ' ')
+      .replace(/[إأآا]/g, 'ا')
+      .replace(/[يى]/g, 'ي')
+      .replace(/[ةه]/g, 'ه')
+      .replace(/[\u060C\u061B\u061F\u06D4.,\/#!$%\^&\*;:{}=\-_`~()«»؟?!\n\r\[\]]/g, ' ')
       .replace(/\s+/g, ' ')
       .trim()
       .toLowerCase();
@@ -651,7 +719,7 @@ export class HybridSearchEngine {
     if (words.length < 3) return null;
 
     // For longer quotes (>= 6 words), require at least 5 words or substantial phrase length
-    // to prevent common liturgical formulas (e.g. "Ù„Ø§ Ø§Ù„Ù‡ Ø§Ù„Ø§ Ù‡Ùˆ", "Ø§Ù„Ø­Ù…Ø¯ Ù„Ù„Ù‡ Ø§Ù„Ø°ÙŠ") from creating false matches
+    // to prevent common liturgical formulas (e.g. "لا اله الا هو", "الحمد لله الذي") from creating false matches
     const minSize = words.length >= 6 ? Math.min(5, words.length) : 3;
 
     let bestMatch: { type: PassageType; number: number; size: number } | null = null;
@@ -665,10 +733,10 @@ export class HybridSearchEngine {
         // Skip ubiquitous short liturgical formulas if they are the only match
         if (
           size <= 4 &&
-          (phrase === 'Ù„Ø§ Ø§Ù„Ù‡ Ø§Ù„Ø§ Ù‡Ùˆ' ||
-            phrase === 'Ø§Ù„Ø­Ù…Ø¯ Ù„Ù„Ù‡ Ø§Ù„Ø°ÙŠ' ||
-            phrase === 'ØµÙ„ÙŠ Ø§Ù„Ù„Ù‡ Ø¹Ù„ÙŠÙ‡' ||
-            phrase === 'Ø§Ù…Ø§ Ø¨Ø¹Ø¯ ÙØ§Ù†')
+          (phrase === 'لا اله الا هو' ||
+            phrase === 'الحمد لله الذي' ||
+            phrase === 'صلي الله عليه' ||
+            phrase === 'اما بعد فان')
         ) {
           continue;
         }
@@ -693,32 +761,50 @@ export class HybridSearchEngine {
   /**
    * Extracts an explicitly referenced passage type and number from any English or Urdu query.
    * e.g. "tell me about letter no 31" -> { type: 'letter', number: 31 }
-   * e.g. "Ø®Ø·Ø¨Û Ù†Ù…Ø¨Ø± 193" -> { type: 'sermon', number: 193 }
+   * e.g. "خطبہ نمبر 193" -> { type: 'sermon', number: 193 }
    */
   public static extractExplicitPassage(query: string): { type: PassageType; number: number } | null {
     const q = query.toLowerCase().trim();
 
-    // 1. English patterns: letter 31, letter no 31, sermon #3, saying 81, dua 1
-    const enMatch = q.match(/\b(letter|sermon|khutbah?|saying|maxim|aphorism|dua|supplication)\s*(?:no\.?|#|number)?\s*(\d+)\b/i);
+    const mapRawType = (raw: string): PassageType => {
+      if (raw.startsWith('letter') || raw.startsWith('maktoob') || raw.startsWith('maktub') || raw.startsWith('epistle')) {
+        return 'letter';
+      }
+      if (raw.startsWith('sermon') || raw.startsWith('khutba')) {
+        return 'sermon';
+      }
+      if (raw.startsWith('dua') || raw.startsWith('supplication') || raw.startsWith('munajat')) {
+        return 'dua';
+      }
+      return 'saying';
+    };
+
+    // 1. English & Roman Urdu patterns: letter 31, hikmah number 55, maktoob 53, sermon #3, saying 81, dua 1
+    const enMatch =
+      q.match(/\b(letter|maktoob|maktub|epistle|sermon|khutbah?|saying|sayings|hikmah?|hikam|maxim|aphorism|qawl|dua|supplication|munajat)\s*(?:no\.?|#|number|num|nmbr)?\s*(\d+)\b/i) ||
+      q.match(/\b(\d+)(?:st|nd|rd|th)?\s*(?:no\.?|number|num)?\s*(letter|maktoob|maktub|sermon|khutbah?|saying|hikmah?|maxim|aphorism|dua|supplication)\b/i);
     if (enMatch) {
-      const rawType = enMatch[1].toLowerCase();
-      const type: PassageType =
-        rawType.startsWith('letter') ? 'letter' :
-        rawType.startsWith('sermon') || rawType.startsWith('khutba') ? 'sermon' :
-        rawType.startsWith('dua') || rawType.startsWith('supplication') ? 'dua' : 'saying';
-      return { type, number: parseInt(enMatch[2], 10) };
+      const isPrefixNum = /^\d+$/.test(enMatch[1]);
+      const rawType = (isPrefixNum ? enMatch[2] : enMatch[1]).toLowerCase();
+      const numStr = isPrefixNum ? enMatch[1] : enMatch[2];
+      return { type: mapRawType(rawType), number: parseInt(numStr, 10) };
     }
 
-    // 2. Urdu patterns: Ø®Ø·Ø¨Û Ù†Ù…Ø¨Ø± 3, Ù…Ú©ØªÙˆØ¨ 31, Ø®Ø· 53, Ø­Ú©Ù…Øª 81, Ø¯Ø¹Ø§ 1
-    const urduMatch = q.match(/(Ø®Ø·Ø¨Û|Ø®Ø·Ø¨Û’|Ù…Ú©ØªÙˆØ¨|Ø®Ø·|Ø­Ú©Ù…Øª|Ù‚ÙˆÙ„|Ø¯Ø¹Ø§)\s*(?:Ù†Ù…Ø¨Ø±|Ù†Ù…Ø¨Ø±ØŸ)?\s*(\d+)/i) ||
-                      q.match(/(\d+)\s*(?:ÙˆØ§Úº|ÙˆÛŒÚº)?\s*(Ø®Ø·Ø¨Û|Ù…Ú©ØªÙˆØ¨|Ø®Ø·|Ø­Ú©Ù…Øª|Ù‚ÙˆÙ„|Ø¯Ø¹Ø§)/i);
+    // 2. Urdu patterns: خطبہ نمبر 3, مکتوب 31, خط 53, حکمت 81, دعا 1
+    const urduMatch =
+      q.match(/(?:^|[\s«"'(*])(خطبہ|خطبے|مکتوب|خط|حکمت|قول|دعا)\s*(?:نمبر|نمبر؟|#)?\s*(\d+)/i) ||
+      q.match(/(\d+)\s*(?:واں|ویں|نمبر)?\s*(خطبہ|خطبے|مکتوب|خط|حکمت|قول|دعا)/i);
     if (urduMatch) {
-      const term = urduMatch[1] || urduMatch[2];
-      const num = urduMatch[2] && !isNaN(parseInt(urduMatch[2])) ? urduMatch[2] : urduMatch[1];
+      const term = isNaN(parseInt(urduMatch[1], 10)) ? urduMatch[1] : urduMatch[2];
+      const num = !isNaN(parseInt(urduMatch[2], 10)) ? urduMatch[2] : urduMatch[1];
       const type: PassageType =
-        (term === 'Ù…Ú©ØªÙˆØ¨' || term === 'Ø®Ø·') ? 'letter' :
-        (term === 'Ø®Ø·Ø¨Û' || term === 'Ø®Ø·Ø¨Û’') ? 'sermon' :
-        (term === 'Ø¯Ø¹Ø§') ? 'dua' : 'saying';
+        term === 'مکتوب' || term === 'خط'
+          ? 'letter'
+          : term === 'خطبہ' || term === 'خطبے'
+          ? 'sermon'
+          : term === 'دعا'
+          ? 'dua'
+          : 'saying';
       return { type, number: parseInt(num, 10) };
     }
 
@@ -735,6 +821,100 @@ export class HybridSearchEngine {
    * e.g. "ibn muljam deathbed" -> { type: 'letter', number: 47 }
    * e.g. "jihad is one of the doors of paradise" -> { type: 'sermon', number: 27 }
    */
+  private static readonly TOPIC_AND_ROMAN_URDU_EXPANSIONS: Record<string, string[]> = {
+    // Miserliness / Bukhl
+    bukheel: ['miser', 'miserly', 'stingy', 'niggardly', 'miserliness'],
+    bakheel: ['miser', 'miserly', 'stingy', 'niggardly', 'miserliness'],
+    bukhil: ['miser', 'miserly', 'stingy', 'miserliness'],
+    bakhil: ['miser', 'miserly', 'stingy', 'miserliness'],
+    bukhl: ['miserliness', 'stinginess', 'avarice', 'miser'],
+    kanjoos: ['miser', 'stingy', 'niggardly'],
+    kanjosi: ['miserliness', 'stinginess'],
+    // Patience / Sabr (note: Syed Ali Reza translates Sabr as endurance & forbearance too!)
+    sabr: ['patience', 'patient', 'endurance', 'forbearance', 'endure', 'endurer', 'صبر'],
+    patience: ['patience', 'patient', 'endurance', 'forbearance', 'endure', 'صبر'],
+    // Oppression / Justice
+    zulm: ['oppression', 'oppressor', 'oppressed', 'injustice', 'tyranny', 'high-handedness', 'ظلم'],
+    zalim: ['oppressor', 'tyrant', 'unjust'],
+    adl: ['justice', 'equity', 'fair', 'fairness'],
+    // Envy / Pride / Humility / Piety
+    hasad: ['envy', 'envious', 'jealousy', 'jealous', 'حسد'],
+    kibr: ['pride', 'arrogance', 'haughtiness', 'arrogant', 'vanity'],
+    takabbur: ['arrogance', 'pride', 'haughtiness', 'arrogant', 'vanity'],
+    tawadu: ['humility', 'humbleness', 'modest', 'humble', 'modesty'],
+    tawadhu: ['humility', 'humbleness', 'modest', 'humble', 'modesty'],
+    khaksar: ['humble', 'humility', 'modest'],
+    taqwa: ['piety', 'pious', 'god-fearing', 'righteousness', 'muttaqeen'],
+    // Core virtues & themes
+    tawakkul: ['reliance', 'trust', 'allah', 'god'],
+    khiyanat: ['betrayal', 'treachery', 'dishonest', 'dishonesty', 'misappropriation'],
+    wafa: ['loyalty', 'faithful', 'fidelity'],
+    sakhawat: ['generosity', 'generous', 'munificent'],
+    duniya: ['world', 'worldly', 'material'],
+    akhirat: ['hereafter', 'afterlife', 'next world'],
+    ilm: ['knowledge', 'scholar', 'learned', 'wisdom'],
+    jahil: ['ignorant', 'ignorance', 'fool', 'foolish'],
+    munafiq: ['hypocrite', 'hypocrisy', 'hypocritical'],
+    fitna: ['mischief', 'strife', 'discord', 'sedition'],
+    overthinking: ['grief', 'sorrow', 'anxiety', 'fear', 'despair', 'passions'],
+    waswasa: ['grief', 'sorrow', 'anxiety', 'fear', 'despair'],
+    worry: ['grief', 'sorrow', 'anxiety', 'fear', 'distress'],
+    anxiety: ['grief', 'sorrow', 'fear', 'distress', 'care'],
+  };
+
+  private static expandQueryTokens(rawTokens: string[]): Set<string> {
+    const expandedTokens = new Set<string>();
+    for (const t of rawTokens) {
+      expandedTokens.add(t);
+      if (t.includes('ss')) expandedTokens.add(t.replace(/ss/g, 's'));
+      if (t.includes('hus')) {
+        expandedTokens.add('husayn');
+        expandedTokens.add('hussain');
+        expandedTokens.add('husain');
+        expandedTokens.add('حسین');
+      }
+      if (t.includes('has') && !t.includes('hasad')) {
+        expandedTokens.add('hasan');
+        expandedTokens.add('hassan');
+        expandedTokens.add('حسن');
+      }
+      if (t.includes('fatim')) {
+        expandedTokens.add('fatima');
+        expandedTokens.add('fatimah');
+        expandedTokens.add('فاطم');
+      }
+      if (t.includes('mehdi') || t.includes('mahdi')) {
+        expandedTokens.add('mahdi');
+        expandedTokens.add('mehdi');
+        expandedTokens.add('مہدی');
+        expandedTokens.add('ملاحم');
+        expandedTokens.add('future');
+      }
+      if (t.includes('zaman')) {
+        expandedTokens.add('zaman');
+        expandedTokens.add('zamana');
+        expandedTokens.add('زمانہ');
+        expandedTokens.add('قائم');
+        expandedTokens.add('hujjah');
+      }
+      const topicExps = this.TOPIC_AND_ROMAN_URDU_EXPANSIONS[t];
+      if (topicExps) {
+        for (const exp of topicExps) expandedTokens.add(exp);
+      }
+    }
+    return expandedTokens;
+  }
+
+  private static entityMatchesPassage(entity: EntityMatch, pType: PassageType, pNum: number): boolean {
+    if (entity.candidatePassages && entity.candidatePassages.length > 0) {
+      return entity.candidatePassages.some((c) => c.type === pType && c.number === pNum);
+    }
+    if (entity.passageType && entity.passageType !== pType) {
+      return false;
+    }
+    return Boolean(entity.passageNumbers?.includes(pNum));
+  }
+
   public static resolveEntityPassage(query: string): { type: PassageType; number: number } | null {
     if (!query) return null;
 
@@ -753,7 +933,7 @@ export class HybridSearchEngine {
       if (!entity.passageNumbers || entity.passageNumbers.length < 1) continue;
       for (const term of entity.canonicalTerms) {
         const tLower = term.toLowerCase();
-        if (q.includes(tLower)) {
+        if (matchesCanonicalTerm(q, tLower)) {
           if (!bestEntityMatch || tLower.length > bestEntityMatch.termLength) {
             bestEntityMatch = { entity, termLength: tLower.length };
           }
@@ -766,59 +946,24 @@ export class HybridSearchEngine {
     const { entity } = bestEntityMatch;
     const defaultType: PassageType = entity.passageType || 'sermon';
 
-    // If only 1 candidate, return it directly â€” no scoring needed
-    if (entity.passageNumbers!.length === 1) {
-      return { type: defaultType, number: entity.passageNumbers![0] };
-    }
-
-    // Multiple candidates â€” score each against the actual query content to pick the most relevant one
-    const queryTokens = q
-      .replace(/[.,\/#!$%\^&\*;:{}=\-_`~()?"'Â«Â»]/g, ' ')
-      .split(/\s+/)
-      .filter((t) => t.length > 1);
-
-    // Expand transliteration variations (e.g. hussain <-> husayn, hasan <-> hassan)
-    const expandedTokens = new Set<string>();
-    for (const t of queryTokens) {
-      expandedTokens.add(t);
-      if (t.includes('ss')) expandedTokens.add(t.replace(/ss/g, 's'));
-      if (t.includes('hus')) {
-        expandedTokens.add('husayn');
-        expandedTokens.add('hussain');
-        expandedTokens.add('husain');
-        expandedTokens.add('Ø­Ø³ÛŒÙ†');
-      }
-      if (t.includes('has')) {
-        expandedTokens.add('hasan');
-        expandedTokens.add('hassan');
-        expandedTokens.add('Ø­Ø³Ù†');
-      }
-      if (t.includes('fatim')) {
-        expandedTokens.add('fatima');
-        expandedTokens.add('fatimah');
-        expandedTokens.add('ÙØ§Ø·Ù…');
-      }
-      if (t.includes('mehdi') || t.includes('mahdi')) {
-        expandedTokens.add('mahdi');
-        expandedTokens.add('mehdi');
-        expandedTokens.add('Ù…ÛØ¯ÛŒ');
-        expandedTokens.add('Ù…Ù„Ø§Ø­Ù…');
-        expandedTokens.add('future');
-      }
-      if (t.includes('zaman')) {
-        expandedTokens.add('zaman');
-        expandedTokens.add('zamana');
-        expandedTokens.add('Ø²Ù…Ø§Ù†Û');
-        expandedTokens.add('Ù‚Ø§Ø¦Ù…');
-        expandedTokens.add('hujjah');
-      }
-    }
-
     // Build candidate list from candidatePassages or passageNumbers
     const candidates: Array<{ type: PassageType; number: number }> =
       entity.candidatePassages && entity.candidatePassages.length > 0
         ? entity.candidatePassages
         : (entity.passageNumbers || []).map((num) => ({ type: defaultType, number: num }));
+
+    // If only 1 candidate, return it directly — no scoring needed
+    if (candidates.length === 1) {
+      return candidates[0];
+    }
+
+    // Multiple candidates — score each against the actual query content to pick the most relevant one
+    const queryTokens = q
+      .replace(/[.,\/#!$%\^&\*;:{}=\-_`~()?"'«»]/g, ' ')
+      .split(/\s+/)
+      .filter((t) => t.length > 1);
+
+    const expandedTokens = this.expandQueryTokens(queryTokens);
 
     let bestScore = -1;
     let bestPassage: { type: PassageType; number: number } = candidates[0];
@@ -875,18 +1020,18 @@ export class HybridSearchEngine {
     // 2. Follow-up intent detection (strictly conversational follow-ups and referential pronouns)
     const isAffirmative =
       /^(yes|yeah|sure|yep|yup|ok|okay|please|read|show|read completely|show full|show full text|full text|read full|complete)$/i.test(trimmed) ||
-      /^(Ø¬ÛŒ ÛØ§Úº|ÛØ§Úº|Ø¬ÛŒ|Ù…Ú©Ù…Ù„ Ù¾Ú‘Ú¾Ø§Ø¦ÛŒÚº|Ù…Ú©Ù…Ù„ Ù…ØªÙ†|Ù¾ÙˆØ±Ø§ Ù¾Ú‘Ú¾Ø§Ø¦ÛŒÚº|Ø¯Ú©Ú¾Ø§Ø¦ÛŒÚº|Ø¬ÛŒ Ø¶Ø±ÙˆØ±|ÛØ§Úº Ø¬ÛŒ)$/.test(trimmed);
+      /^(جی ہاں|ہاں|جی|مکمل پڑھائیں|مکمل متن|پورا پڑھائیں|دکھائیں|جی ضرور|ہاں جی)$/.test(trimmed);
 
     const isDemonstrativeFollowUp =
       /\b(this|that|it|above|previous|earlier)\b/i.test(trimmed) &&
-      /\b(sermon|letter|saying|khutbah|maktub|hikmah|passage|discourse|text|one|above|meaning|translation|summary|explain|detail|content)\b/i.test(trimmed);
+      /\b(sermon|letter|saying|khutbah|maktub|maktoob|hikmah|hikma|passage|discourse|text|one|above|meaning|translation|summary|explain|detail|content)\b/i.test(trimmed);
 
     const isUrduFollowUp =
-      /(Ø§Ø³ Ú©Ø§|Ø§Ø³ Ú©Û’|Ø§Ø³ Ú©ÛŒ|Ø§ÙˆÙ¾Ø± ÙˆØ§Ù„Û’|Ù¾Ú†Ú¾Ù„Û’|Ù¾ÛÙ„Û’ ÙˆØ§Ù„Û’)\s*(Ù…Ø·Ù„Ø¨|ØªØ±Ø¬Ù…Û|ØªÙØµÛŒÙ„|Ø®Ù„Ø§ØµÛ|Ù…ØªÙ†|Ø®Ø·Ø¨Û|Ù…Ú©ØªÙˆØ¨|Ø®Ø·|Ú©Ù„Ø§Ù…)/.test(trimmed) ||
-      /^(Ø§Ø³ Ú©ÛŒ ÙˆØ¶Ø§Ø­Øª|Ø§Ø³ Ú©Ø§ Ù…Ø·Ù„Ø¨|Ø§Ø³ Ú©Ø§ ØªØ±Ø¬Ù…Û|Ø§Ø³ Ú©Ø§ Ø®Ù„Ø§ØµÛ|Ø§ÙˆÙ¾Ø± ÙˆØ§Ù„Ø§ Ø¬ÙˆØ§Ø¨|Ø§ÙˆÙ¾Ø± ÙˆØ§Ù„Ø§)/.test(trimmed);
+      /(اس کا|اس کے|اس کی|اوپر والے|پچھلے|پہلے والے)\s*(مطلب|ترجمہ|تفصیل|خلاصہ|متن|خطبہ|مکتوب|خط|کلام|حکمت)/.test(trimmed) ||
+      /^(اس کی وضاحت|اس کا مطلب|اس کا ترجمہ|اس کا خلاصہ|اوپر والا جواب|اوپر والا)/.test(trimmed);
 
     const isContinuationFollowUp =
-      /\b(pura|poora|mukammal|full|complete|entire|unabridged)\s*(khutba|khutbah|sermon|letter|maktub|saying|hikmah|text|kalam)?\b/i.test(trimmed) ||
+      /\b(pura|poora|mukammal|full|complete|entire|unabridged)\s*(khutba|khutbah|sermon|letter|maktub|maktoob|saying|hikmah|hikma|text|kalam)?\b/i.test(trimmed) ||
       /\b(share|read|show|give|tell)\s*(me\s*)?(with\s*)?(urdu|english)?\s*(translation|tarjuma|text|full|complete)?\b/i.test(trimmed) ||
       /\b(share\s*kro|share\s*karo|sunao|batao|dikhao|bhejo|parhao|parhein)\b/i.test(trimmed) ||
       /\b(with\s*urdu\s*translation|in\s*urdu|urdu\s*tarjuma|with\s*english\s*translation|in\s*english)\b/i.test(trimmed);
@@ -909,10 +1054,10 @@ export class HybridSearchEngine {
       const found = this.extractExplicitPassage(line) || this.resolveEntityPassage(line);
       if (found) {
         // Enforce category filter if current message narrowed it
-        const wantsLetter = /\bletter\b|Ø®Ø·\b|Ù…Ú©ØªÙˆØ¨\b|maktub\b/i.test(query);
-        const wantsSermon = /\bsermon\b|Ø®Ø·Ø¨Û\b|khutba\b|khutbah\b/i.test(query);
-        const wantsDua = /\bdua\b|Ø¯Ø¹Ø§\b/i.test(query);
-        const wantsSaying = /\bsaying\b|Ø­Ú©Ù…Øª\b|hikmah\b/i.test(query);
+        const wantsLetter = /\b(letter|maktub|maktoob)\b/i.test(query) || /(?:^|[\s«"'(])(خط|مکتوب)(?=$|[\s«"')،.!؟])/.test(query);
+        const wantsSermon = /\b(sermon|khutba|khutbah)\b/i.test(query) || /(?:^|[\s«"'(])خطبہ(?=$|[\s«"')،.!؟])/.test(query);
+        const wantsDua = /\bdua\b/i.test(query) || /(?:^|[\s«"'(])دعا(?=$|[\s«"')،.!؟])/.test(query);
+        const wantsSaying = /\b(saying|hikmah|hikma|maxim)\b/i.test(query) || /(?:^|[\s«"'(])(حکمت|قول)(?=$|[\s«"')،.!؟])/.test(query);
 
         if (wantsLetter && found.type !== 'letter') continue;
         if (wantsSermon && found.type !== 'sermon') continue;
@@ -945,21 +1090,22 @@ export class HybridSearchEngine {
 
     // 1. Detect Category Intent from query keywords if still undefined
     if (!requestedType) {
-      if (/\bletter\b|\bletters\b|Ø®Ø·\b|Ù…Ú©ØªÙˆØ¨\b|Ù…Ú©ØªÙˆØ¨Ø§Øª\b/.test(rawLower)) {
+      if (/\b(letter|letters|maktoob|maktub|epistle)\b/.test(rawLower) || /(?:^|[\s«"'(])(خط|مکتوب|مکتوبات)(?=$|[\s«"')،.!؟])/.test(rawLower)) {
         requestedType = 'letter';
-      } else if (/\bsermon\b|\bsermons\b|Ø®Ø·Ø¨Û\b|Ø®Ø·Ø¨Ø§Øª\b/.test(rawLower)) {
+      } else if (/\b(sermon|sermons|khutba|khutbah|khutbat)\b/.test(rawLower) || /(?:^|[\s«"'(])(خطبہ|خطبات|خطبے)(?=$|[\s«"')،.!؟])/.test(rawLower)) {
         requestedType = 'sermon';
-      } else if (/\bsaying\b|\bsayings\b|\bmaxim\b|\baphorism\b|Ø­Ú©Ù…Øª\b|Ù‚ÙˆÙ„\b|Ø§Ù‚ÙˆØ§Ù„\b/.test(rawLower)) {
+      } else if (/\b(saying|sayings|maxim|maxims|aphorism|hikmah|hikma|hikam|qawl)\b/.test(rawLower) || /(?:^|[\s«"'(])(حکمت|حکمتیں|قول|اقوال)(?=$|[\s«"')،.!؟])/.test(rawLower)) {
         requestedType = 'saying';
-      } else if (/\bdua\b|\bprayer\b|\bsupplication\b|Ø¯Ø¹Ø§\b|Ù…Ù†Ø§Ø¬Ø§Øª\b/.test(rawLower)) {
+      } else if (/\b(dua|prayer|supplication|munajat)\b/.test(rawLower) || /(?:^|[\s«"'(])(دعا|مناجات)(?=$|[\s«"')،.!؟])/.test(rawLower)) {
         requestedType = 'dua';
       }
     }
 
     // 2. Extract Specific Number if mentioned and not yet resolved
     if (requestedNumber === undefined) {
-      const numMatch = rawLower.match(/(?:letter|sermon|saying|khutba|Ø®Ø·|Ù…Ú©ØªÙˆØ¨|Ø­Ú©Ù…Øª)\s*(?:#|no\.?|number)?\s*(\d+)/i) ||
-                       rawLower.match(/(\d+)\s*(?:Ù†Ù…Ø¨Ø±|Ø®Ø·|Ø®Ø·Ø¨Û|Ø­Ú©Ù…Øª)/i);
+      const numMatch =
+        rawLower.match(/\b(?:letter|maktoob|maktub|sermon|khutbah?|saying|hikmah?|hikam|maxim|dua)\s*(?:#|no\.?|number|num)?\s*(\d+)\b/i) ||
+        rawLower.match(/(\d+)\s*(?:نمبر|خط|خطبہ|حکمت)/i);
       if (numMatch) {
         requestedNumber = parseInt(numMatch[1], 10);
       }
@@ -969,14 +1115,14 @@ export class HybridSearchEngine {
     const matchedEntities: EntityMatch[] = [];
     for (const entity of HISTORICAL_ENTITIES) {
       for (const term of entity.canonicalTerms) {
-        if (rawLower.includes(term.toLowerCase())) {
+        if (matchesCanonicalTerm(rawLower, term.toLowerCase())) {
           matchedEntities.push(entity);
           break;
         }
       }
     }
 
-    // Tokenize terms (ignoring common grammatical noise)
+    // Tokenize terms (ignoring common English & Roman Urdu grammatical noise)
     const normArabicQuery = /[\u0600-\u06FF]/.test(rawLower) ? HybridSearchEngine.normalizeArabic(rawLower) : '';
     const stopWords = new Set([
       'the', 'is', 'at', 'which', 'on', 'and', 'a', 'an', 'in', 'that', 'to', 'for',
@@ -985,58 +1131,26 @@ export class HybridSearchEngine {
       'does', 'did', 'do', 'any', 'all', 'give', 'detail', 'details', 'us', 'are', 'was',
       'related', 'regarding', 'concerning', 'explain', 'explanation', 'view', 'views',
       'personality', 'personalities', 'person', 'quote', 'quotes', 'reference', 'references',
+      'number', 'no', 'num', 'according', 'nehjul', 'balagah', 'nahj', 'balagha',
       // Common prepositions & pronouns causing false-positive BM25 ties
       'of', 'from', 'his', 'her', 'by', 'with', 'its', 'our', 'your', 'their', 'my',
       'he', 'she', 'they', 'we', 'it', 'this', 'these', 'those', 'be', 'been', 'has',
       'have', 'had', 'will', 'would', 'shall', 'should', 'may', 'might', 'can', 'could',
       'not', 'no', 'nor', 'but', 'or', 'so', 'yet', 'as', 'up', 'out', 'if', 'then',
       'than', 'when', 'where', 'who', 'whom', 'whose', 'how', 'why', 'each', 'every',
-      'some', 'such', 'into', 'through', 'over', 'under', 'after', 'before', 'between'
+      'some', 'such', 'into', 'through', 'over', 'under', 'after', 'before', 'between',
+      // Roman Urdu grammatical particles / stop words
+      'key', 'ke', 'ka', 'ki', 'ko', 'se', 'me', 'mein', 'par', 'pe', 'kya', 'kyun',
+      'kaise', 'kaun', 'kis', 'farmaya', 'farmaaya', 'farmate', 'batao', 'batayein',
+      'bataiye', 'brey', 'bary', 'bare', 'barey', 'baarey', 'baare', 'hai', 'hain',
+      'ho', 'tha', 'thi', 'aur', 'ya', 'ney', 'ne', 'kro', 'karo', 'insan', 'shakhs'
     ]);
-    const tokens = rawLower
-      .replace(/[.,\/#!$%\^&\*;:{}=\-_`~()?"'Â«Â»]/g, ' ')
+    const rawTokens = rawLower
+      .replace(/[.,\/#!$%\^&\*;:{}=\-_`~()?"'«»]/g, ' ')
       .split(/\s+/)
       .filter((t) => t.length > 1 && !stopWords.has(t));
 
-    // Roman Urdu moral/ethical topic expansion for BM25 matching
-    const romanUrduTopicExpansion: Record<string, string[]> = {
-      'bukheel': ['miser', 'miserly', 'stingy', 'niggardly', 'miserliness'],
-      'bakheel': ['miser', 'miserly', 'stingy', 'niggardly', 'miserliness'],
-      'bukhil':  ['miser', 'miserly', 'stingy', 'miserliness'],
-      'bakhil':  ['miser', 'miserly', 'stingy', 'miserliness'],
-      'bukhl':   ['miserliness', 'stinginess', 'avarice', 'miser'],
-      'kanjoos': ['miser', 'stingy', 'niggardly'],
-      'kanjosi': ['miserliness', 'stinginess'],
-      'hasad':   ['envy', 'jealousy', 'envious', 'jealous'],
-      'kibr':    ['pride', 'arrogance', 'haughtiness', 'arrogant'],
-      'takabbur':['arrogance', 'pride', 'haughtiness', 'arrogant'],
-      'tawadu':  ['humility', 'humbleness', 'modest', 'humble'],
-      'tawadhu': ['humility', 'humbleness', 'modest', 'humble'],
-      'khaksar': ['humble', 'humility', 'modest'],
-      'sabr':    ['patience', 'patient', 'endurance', 'perseverance'],
-      'tawakkul':['reliance', 'trust', 'allah', 'god'],
-      'zulm':    ['oppression', 'injustice', 'tyrant', 'tyranny'],
-      'adl':     ['justice', 'equity', 'fair', 'fairness'],
-      'khiyanat':['betrayal', 'treachery', 'dishonest', 'dishonesty'],
-      'wafa':    ['loyalty', 'faithful', 'fidelity'],
-      'sakhawat':['generosity', 'generous', 'munificent'],
-      'duniya':  ['world', 'worldly', 'material'],
-      'akhirat': ['hereafter', 'afterlife', 'next world'],
-      'ilm':     ['knowledge', 'scholar', 'learned', 'wisdom'],
-      'jahil':   ['ignorant', 'ignorance', 'fool', 'foolish'],
-      'taqwa':   ['piety', 'pious', 'righteousness'],
-      'munafiq': ['hypocrite', 'hypocrisy', 'hypocritical'],
-      'fitna':   ['mischief', 'strife', 'discord', 'sedition'],
-      'insan':   ['man', 'human', 'creature', 'people'],
-      'brey':    ['about', 'regarding', 'concerning'],
-      'bary':    ['about', 'regarding', 'concerning'],
-    };
-    const expandedTokenSet = new Set(tokens);
-    for (const token of tokens) {
-      const expansions = romanUrduTopicExpansion[token];
-      if (expansions) { for (const exp of expansions) expandedTokenSet.add(exp); }
-    }
-    const finalTokens = Array.from(expandedTokenSet);
+    const finalTokens = Array.from(this.expandQueryTokens(rawTokens));
 
     const scoredPassages: { passage: any; score: number }[] = [];
 
@@ -1062,9 +1176,9 @@ export class HybridSearchEngine {
         }
       }
 
-      // Entity match bonus
+      // Entity match bonus (strictly match BOTH passageType and passageNumber!)
       for (const entity of matchedEntities) {
-        if (entity.passageNumbers?.includes(pNum)) {
+        if (this.entityMatchesPassage(entity, pType, pNum)) {
           score += 150.0;
         }
       }
@@ -1080,8 +1194,15 @@ export class HybridSearchEngine {
       const pUrdu = (p.urduTranslation || '').toLowerCase();
       const pTopics = (p.topics || []).join(' ').toLowerCase();
 
-      // Token matching
+      // Token matching (whole-number boundary for digits so "55" never matches "355")
       for (const token of finalTokens) {
+        if (/^\d+$/.test(token)) {
+          const numVal = parseInt(token, 10);
+          if (pNum === numVal) {
+            score += 8.0;
+          }
+          continue;
+        }
         if (pTitle.includes(token)) score += 3.5;
         if (pArabic.includes(token)) score += 2.5;
         if (pUrdu.includes(token)) score += 2.5;
@@ -1172,5 +1293,3 @@ export class HybridSearchEngine {
     };
   }
 }
-
-

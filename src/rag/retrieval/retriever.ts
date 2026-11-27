@@ -114,11 +114,25 @@ export class KnowledgeRetriever {
       }
     });
 
+    const explicitRef =
+      HybridSearchEngine.extractExplicitPassage(queryText) ||
+      HybridSearchEngine.resolveArabicQuotePassage(queryText);
     const merged = Array.from(docMap.values())
+      .filter((entry) => {
+        // When user explicitly asks for a single numbered discourse or pastes an exact Arabic quote,
+        // filter out weak low-confidence lexical noise so irrelevant discourses don't pollute context/citations.
+        if (explicitRef) {
+          const isTarget =
+            entry.doc.metadata.passageType === explicitRef.type &&
+            entry.doc.metadata.passageNumber === explicitRef.number;
+          return isTarget || entry.rrfScore >= 0.8;
+        }
+        return true;
+      })
       .sort((a, b) => b.rrfScore - a.rrfScore)
       .map((entry) => ({
         ...entry.doc,
-        score: entry.rrfScore >= 1000.0 ? 1.0 : Math.min(1.0, entry.rrfScore * 30),
+        score: entry.rrfScore >= 15.0 ? 1.0 : Math.min(1.0, entry.rrfScore * 30),
       }));
 
     return merged.slice(0, limit);

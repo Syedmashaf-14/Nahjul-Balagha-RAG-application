@@ -1,6 +1,7 @@
 'use client';
 
 import React, { createContext, useContext, useState, useEffect } from 'react';
+import { signOut } from 'next-auth/react';
 
 export interface AuthUser {
   id: string;
@@ -62,6 +63,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const logout = () => {
     setUser(DEFAULT_GUEST);
     localStorage.removeItem('nahj_auth_user');
+    signOut({ redirect: false }).catch(() => {});
   };
 
   const setGuest = () => {

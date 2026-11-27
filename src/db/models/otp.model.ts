@@ -7,6 +7,7 @@ export interface IOtpDocument extends Document {
   passwordHash: string;
   language: string;
   explanationLevel: string;
+  attempts: number;
   expiresAt: Date;
   createdAt: Date;
 }
@@ -40,6 +41,10 @@ const OtpSchema = new Schema<IOtpDocument>(
     explanationLevel: {
       type: String,
       default: 'intermediate',
+    },
+    attempts: {
+      type: Number,
+      default: 0,
     },
     expiresAt: {
       type: Date,

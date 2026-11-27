@@ -2,7 +2,8 @@ import { NextRequest } from 'next/server';
 import { getSessionUserId } from '@/config/auth';
 import { dailyWisdomService } from '@/recommendations/daily-wisdom';
 import { ensureKnowledgeBaseSeeded } from '@/ingestion/seed-runner';
-import { successResponse, errorResponse } from '@/lib/response';
+import { successResponse } from '@/lib/response';
+import { safeErrorResponse } from '@/lib/security';
 
 export async function GET(req: NextRequest) {
   try {
@@ -12,13 +13,13 @@ export async function GET(req: NextRequest) {
     const userId = await getSessionUserId();
     const wisdom = await dailyWisdomService.getDailyWisdom(userId, forceRefresh);
     const islamicDate = dailyWisdomService.getIslamicDate();
-    
+
     return successResponse({
       ...wisdom,
       islamicDate: islamicDate.islamicDateStr,
       islamicMonth: islamicDate.islamicMonth,
     });
-  } catch (err: any) {
-    return errorResponse(err.message, 500);
+  } catch (err: unknown) {
+    return safeErrorResponse(err, 'DailyWisdomGET');
   }
 }

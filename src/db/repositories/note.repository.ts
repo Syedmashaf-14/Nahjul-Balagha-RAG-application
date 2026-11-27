@@ -2,6 +2,7 @@ import { connectDB } from '../../config/database';
 import { NoteModel, INoteDocument } from '../models/note.model';
 import { CollectionModel } from '../models/collection.model';
 import { CreateNoteInput, UpdateNoteInput } from '../../types/api.types';
+import { escapeRegex } from '../../lib/security';
 
 export class NoteRepository {
   async create(userId: string, data: CreateNoteInput): Promise<INoteDocument> {
@@ -12,9 +13,10 @@ export class NoteRepository {
     });
 
     if (data.collectionId) {
-      await CollectionModel.findByIdAndUpdate(data.collectionId, {
-        $inc: { noteCount: 1 },
-      }).exec();
+      await CollectionModel.findOneAndUpdate(
+        { _id: data.collectionId, userId },
+        { $inc: { noteCount: 1 } }
+      ).exec();
     }
 
     return note;
@@ -70,21 +72,25 @@ export class NoteRepository {
     await connectDB();
     const note = await NoteModel.findOneAndDelete({ _id: id, userId }).exec();
     if (note && note.collectionId) {
-      await CollectionModel.findByIdAndUpdate(note.collectionId, {
-        $inc: { noteCount: -1 },
-      }).exec();
+      await CollectionModel.findOneAndUpdate(
+        { _id: note.collectionId, userId },
+        { $inc: { noteCount: -1 } }
+      ).exec();
     }
     return !!note;
   }
 
   async search(userId: string, term: string): Promise<INoteDocument[]> {
     await connectDB();
+    const safeTerm = escapeRegex(term.trim());
+    if (!safeTerm) return [];
+    const safeRx = new RegExp(safeTerm, 'i');
     return NoteModel.find({
       userId,
       $or: [
-        { title: { $regex: term, $options: 'i' } },
-        { content: { $regex: term, $options: 'i' } },
-        { tags: { $in: [new RegExp(term, 'i')] } },
+        { title: { $regex: safeTerm, $options: 'i' } },
+        { content: { $regex: safeTerm, $options: 'i' } },
+        { tags: { $in: [safeRx] } },
       ],
     })
       .limit(30)

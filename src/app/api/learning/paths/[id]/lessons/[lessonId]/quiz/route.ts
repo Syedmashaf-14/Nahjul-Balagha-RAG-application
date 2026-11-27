@@ -3,6 +3,7 @@ import { getSessionUserId } from '@/config/auth';
 import { learningRepository } from '@/db/repositories/learning.repository';
 import { quizGenerator } from '@/learning/quiz-generator';
 import { successResponse, errorResponse } from '@/lib/response';
+import { isValidObjectId, safeErrorResponse } from '@/lib/security';
 
 export async function POST(
   _req: NextRequest,
@@ -10,6 +11,7 @@ export async function POST(
 ) {
   try {
     const { id, lessonId } = await params;
+    if (!isValidObjectId(id)) return errorResponse('Invalid learning path identifier', 400);
     const userId = await getSessionUserId();
     const path = await learningRepository.getLearningPathById(id, userId);
 
@@ -29,7 +31,7 @@ export async function POST(
       lessonId,
       questions,
     });
-  } catch (err: any) {
-    return errorResponse(err.message, 500);
+  } catch (err: unknown) {
+    return safeErrorResponse(err, 'LessonQuizPOST');
   }
 }

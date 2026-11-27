@@ -51,9 +51,11 @@ export class LanguageDetector {
 
     // 4. Check for distinct Roman Urdu grammatical constructs
     const distinctUrduPhrases = [
-      /\bke bare mein\b/, /\bki fazilat\b/, /\bka matlab\b/, /\bkya hai\b/, /\bkya hain\b/,
-      /\bkaise hai\b/, /\bkyun hai\b/, /\bbatao\b/, /\bbataiye\b/, /\bbatayein\b/,
-      /\bfarmaya\b/, /\bfarmate\b/, /\bhai\b/, /\bhain\b/, /\bkaro\b/, /\bkro\b/
+      /\b(ke|key|ki|ka)\s+(bare|barey|baare|baarey|brey|bary)\s+(me|mein)\b/,
+      /\b(ki\s+fazilat|ka\s+matlab|kya\s+hai|kya\s+hain|kya\s+kaha|kya\s+farmaya|kya\s+farmaaya)\b/,
+      /\b(kaise\s+hai|kyun\s+hai|kesa|kaisa|kaisay|kin\s+logon)\b/,
+      /\b(batao|bataiye|batayein|farmaya|farmaaya|farmate|tarjuma|mukammal|poora|pura)\b/,
+      /\b(hai|hain|karo|kro|mein|nahi|nahin|hota|hoti|karte|karta)\b/,
     ];
     if (distinctUrduPhrases.some((pattern) => pattern.test(lower))) {
       return 'urdu';

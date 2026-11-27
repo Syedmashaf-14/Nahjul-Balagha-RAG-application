@@ -4,6 +4,7 @@ import { learningRepository } from '@/db/repositories/learning.repository';
 import { pathGenerator } from '@/learning/path-generator';
 import { GenerateLearningPathSchema } from '@/types/learning.types';
 import { successResponse, errorResponse, formatZodError } from '@/lib/response';
+import { safeErrorResponse } from '@/lib/security';
 import { ensureKnowledgeBaseSeeded } from '@/ingestion/seed-runner';
 import { v4 as uuidv4 } from 'uuid';
 
@@ -123,8 +124,8 @@ export async function GET() {
     }
 
     return successResponse(paths);
-  } catch (err: any) {
-    return errorResponse(err.message, 500);
+  } catch (err: unknown) {
+    return safeErrorResponse(err, 'LearningPathsGET');
   }
 }
 
@@ -143,8 +144,7 @@ export async function POST(req: NextRequest) {
     const path = await pathGenerator.generatePath(userId, topic, difficulty, maxLessons);
 
     return successResponse(path, 201);
-  } catch (err: any) {
-    console.error('Learning Path Generation Error:', err);
-    return errorResponse(err.message || 'Failed to generate learning path', 500);
+  } catch (err: unknown) {
+    return safeErrorResponse(err, 'LearningPathsPOST', 'Failed to generate learning path');
   }
 }

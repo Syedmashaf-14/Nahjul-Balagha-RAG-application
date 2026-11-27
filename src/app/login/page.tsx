@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
+import { signIn } from 'next-auth/react';
 import {
   Sparkles,
   Lock,
@@ -56,7 +57,13 @@ export default function AuthPage() {
         return;
       }
 
-      // Verified user from MongoDB database
+      // Establish server-side HTTP-only NextAuth JWT session cookie
+      await signIn('credentials', {
+        email: json.data.user.email,
+        password,
+        redirect: false,
+      }).catch(() => {});
+
       login(json.data.user.email, json.data.user.name, json.data.user.id);
       router.push('/');
     } catch (err: any) {
@@ -87,27 +94,10 @@ export default function AuthPage() {
       });
 
       const json = await res.json();
-      if (!json.success) {
-        // Fallback to direct registration if email dispatch is unavailable
-        const regRes = await fetch('/api/auth/register', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            name,
-            email,
-            password,
-          }),
-        });
-        const regJson = await regRes.json();
-        if (regJson.success) {
-          login(regJson.data.email, regJson.data.name, regJson.data.id);
-          router.push('/');
-          return;
-        } else {
-          setError(regJson.error || json.error || 'Failed to dispatch verification code');
-          setLoading(false);
-          return;
-        }
+      if (!res.ok || !json.success) {
+        setError(json.error || 'Failed to dispatch verification code');
+        setLoading(false);
+        return;
       }
 
       setInfoMessage(`A 6-digit verification code has been dispatched to ${email}. Please check your inbox and spam folder.`);
@@ -136,13 +126,19 @@ export default function AuthPage() {
       });
 
       const json = await res.json();
-      if (!json.success) {
+      if (!res.ok || !json.success) {
         setError(json.error || 'Invalid or expired code. Please try again.');
         setLoading(false);
         return;
       }
 
-      // Success! Update auth context and redirect
+      // Establish server-side HTTP-only NextAuth JWT session cookie
+      await signIn('credentials', {
+        email: json.data?.user?.email || email,
+        password,
+        redirect: false,
+      }).catch(() => {});
+
       login(email, name, json.data?.user?.id);
       router.push('/');
     } catch {

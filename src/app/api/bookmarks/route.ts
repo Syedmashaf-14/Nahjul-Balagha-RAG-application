@@ -3,15 +3,20 @@ import { getSessionUserId } from '@/config/auth';
 import { bookmarkRepository } from '@/db/repositories/bookmark.repository';
 import { CreateBookmarkSchema } from '@/types/api.types';
 import { successResponse, errorResponse, formatZodError } from '@/lib/response';
+import { isValidObjectId, normalizePagination, safeErrorResponse } from '@/lib/security';
 
 export async function GET(req: NextRequest) {
   try {
     const userId = await getSessionUserId();
     const searchParams = req.nextUrl.searchParams;
-    const page = parseInt(searchParams.get('page') || '1', 10);
-    const limit = parseInt(searchParams.get('limit') || '20', 10);
+    const { page, limit } = normalizePagination(
+      searchParams.get('page'),
+      searchParams.get('limit'),
+      50
+    );
     const passageType = searchParams.get('passageType') || undefined;
-    const collectionId = searchParams.get('collectionId') || undefined;
+    const rawCollectionId = searchParams.get('collectionId');
+    const collectionId = rawCollectionId && isValidObjectId(rawCollectionId) ? rawCollectionId : undefined;
 
     const result = await bookmarkRepository.listByUser(userId, {
       page,
@@ -21,8 +26,8 @@ export async function GET(req: NextRequest) {
     });
 
     return successResponse(result);
-  } catch (err: any) {
-    return errorResponse(err.message, 500);
+  } catch (err: unknown) {
+    return safeErrorResponse(err, 'BookmarksGET');
   }
 }
 
@@ -36,9 +41,13 @@ export async function POST(req: NextRequest) {
       return errorResponse(formatZodError(validated.error) || 'Invalid bookmark data', 400);
     }
 
+    if (validated.data.collectionId && !isValidObjectId(validated.data.collectionId)) {
+      return errorResponse('Invalid collection identifier', 400);
+    }
+
     const bookmark = await bookmarkRepository.create(userId, validated.data);
     return successResponse(bookmark, 201);
-  } catch (err: any) {
-    return errorResponse(err.message, 500);
+  } catch (err: unknown) {
+    return safeErrorResponse(err, 'BookmarksPOST');
   }
 }

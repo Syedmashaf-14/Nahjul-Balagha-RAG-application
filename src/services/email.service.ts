@@ -1,4 +1,5 @@
 import nodemailer, { type Transporter } from 'nodemailer';
+import { escapeHtml } from '../lib/security';
 
 export interface ISendOtpEmailParams {
   to: string;
@@ -86,7 +87,7 @@ export class EmailService {
           <tr>
             <td style="padding: 36px 32px 28px 32px;">
               <h2 style="margin: 0 0 12px 0; font-size: 20px; font-family: Georgia, serif; color: #18231C;">
-                As-salāmu ‘alaykum, ${name || 'Seeker of Knowledge'}
+                As-salāmu ‘alaykum, ${escapeHtml(name || 'Seeker of Knowledge')}
               </h2>
               <p style="margin: 0 0 24px 0; font-size: 14px; line-height: 1.6; color: #58635B;">
                 Thank you for joining the <strong>Nahj al-Balagha Knowledge & Contemplation Platform</strong>. To activate your account and begin your personalized learning journey, please enter the one-time verification code below:
@@ -98,7 +99,7 @@ export class EmailService {
                   Your 6-Digit Verification Code
                 </span>
                 <div style="font-family: 'Courier New', Courier, monospace; font-size: 36px; font-weight: 800; letter-spacing: 10px; color: #143E2E; padding-left: 10px;">
-                  ${otp}
+                  ${escapeHtml(otp)}
                 </div>
                 <span style="display: block; font-size: 12px; color: #8E877D; margin-top: 8px;">
                   ⏳ Valid for 15 minutes only
@@ -169,8 +170,8 @@ export class EmailService {
       console.log(`✅ Real Gmail SMTP sent successfully to ${to}, Message ID: ${info.messageId}`);
       return { success: true, messageId: info.messageId, simulated: false };
     } catch (err: any) {
-      console.error('❌ Gmail SMTP Delivery Error:', err.message);
-      throw new Error(`Failed to send email via Gmail SMTP: ${err.message}`);
+      console.error('❌ Gmail SMTP Delivery Error:', err?.message || err);
+      throw new Error('Unable to dispatch verification email at this time.');
     }
   }
 }

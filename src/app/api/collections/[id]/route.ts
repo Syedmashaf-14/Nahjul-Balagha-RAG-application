@@ -4,7 +4,8 @@ import { collectionRepository } from '@/db/repositories/collection.repository';
 import { bookmarkRepository } from '@/db/repositories/bookmark.repository';
 import { noteRepository } from '@/db/repositories/note.repository';
 import { UpdateCollectionSchema } from '@/types/api.types';
-import { successResponse, errorResponse , formatZodError } from '@/lib/response';
+import { successResponse, errorResponse, formatZodError } from '@/lib/response';
+import { isValidObjectId, safeErrorResponse } from '@/lib/security';
 
 export async function GET(
   _req: NextRequest,
@@ -12,6 +13,7 @@ export async function GET(
 ) {
   try {
     const { id } = await params;
+    if (!isValidObjectId(id)) return errorResponse('Invalid collection identifier', 400);
     const userId = await getSessionUserId();
     const collection = await collectionRepository.findById(id, userId);
     if (!collection) return errorResponse('Collection not found', 404);
@@ -26,8 +28,8 @@ export async function GET(
       bookmarks: bookmarks.bookmarks,
       notes: notes.notes,
     });
-  } catch (err: any) {
-    return errorResponse(err.message, 500);
+  } catch (err: unknown) {
+    return safeErrorResponse(err, 'CollectionsByIdGET');
   }
 }
 
@@ -37,6 +39,7 @@ export async function PATCH(
 ) {
   try {
     const { id } = await params;
+    if (!isValidObjectId(id)) return errorResponse('Invalid collection identifier', 400);
     const userId = await getSessionUserId();
     const body = await req.json();
     const validated = UpdateCollectionSchema.safeParse(body);
@@ -46,9 +49,10 @@ export async function PATCH(
     }
 
     const updated = await collectionRepository.update(id, userId, validated.data);
+    if (!updated) return errorResponse('Collection not found', 404);
     return successResponse(updated);
-  } catch (err: any) {
-    return errorResponse(err.message, 500);
+  } catch (err: unknown) {
+    return safeErrorResponse(err, 'CollectionsByIdPATCH');
   }
 }
 
@@ -58,10 +62,11 @@ export async function DELETE(
 ) {
   try {
     const { id } = await params;
+    if (!isValidObjectId(id)) return errorResponse('Invalid collection identifier', 400);
     const userId = await getSessionUserId();
     const ok = await collectionRepository.delete(id, userId);
     return successResponse({ deleted: ok });
-  } catch (err: any) {
-    return errorResponse(err.message, 500);
+  } catch (err: unknown) {
+    return safeErrorResponse(err, 'CollectionsByIdDELETE');
   }
 }
