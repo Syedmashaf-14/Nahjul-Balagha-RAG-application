@@ -24,10 +24,17 @@ function isOutOfDomainQuery(query: string): boolean {
     'muhammad', 'quran', 'hadith', 'nahjul', 'balagah', 'ahlulbayt', 'shia', 'sunni',
     'ghadir', 'kufa', 'siffin', 'jamal', 'nehj', 'nehjul', 'image', 'picture', 'photo',
     'mahdi', 'mehdi', 'zamana', 'zaman', 'qaim', 'hujjah', 'hujjat', 'ghaybah', 'ghaybat',
+    // Roman Urdu moral/ethical topic keywords
+    'bukheel', 'bakheel', 'bukhil', 'bakhil', 'bukhl', 'kanjoos', 'kanjosi',
+    'hasad', 'kibr', 'takabbur', 'tawadu', 'tawadhu', 'khaksar', 'tawakkul',
+    'zulm', 'adl', 'khiyanat', 'wafa', 'sakhawat', 'fitna', 'munafiq',
+    'duniya', 'akhirat', 'ilm', 'jahil',
     'علي', 'امام', 'امیر المومنین', 'نہج', 'بلاغہ', 'خطبہ', 'مکتوب', 'خط', 'حکمت',
     'قول', 'اقوال', 'دعا', 'مناجات', 'تصویر', 'عکس', 'کتاب', 'وصیت', 'حسن', 'حسین',
     'تقویٰ', 'تقوی', 'عدل', 'صبر', 'مالک', 'اشتر', 'کوفہ', 'صفین', 'جمل',
-    'مہدی', 'زمانہ', 'قائم', 'حجت', 'غیبت'
+    'مہدی', 'زمانہ', 'قائم', 'حجت', 'غیبت',
+    // Urdu script moral/ethical keywords
+    'بخل', 'بخیل', 'کنجوس', 'حسد', 'تکبر', 'ظلم', 'خیانت', 'سخاوت', 'تواضع', 'عاجزی',
   ];
   const hasInDomainKeyword = inDomainKeywords.some((kw) => lower.includes(kw));
   if (hasInDomainKeyword) return false;
